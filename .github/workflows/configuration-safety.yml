@@ -41,3 +41,26 @@ jobs:
           node --check gatsby-config.js
           node --check gatsby-node.js
           node --check lambda/hello.js
+      - name: Lint CMS YAML and test portfolio data
+        run: |
+          ruby <<'RUBY'
+          require 'yaml'
+          require 'date'
+          require 'uri'
+          settings = YAML.safe_load_file('static/admin/config.yml')
+          media = settings.fetch('media_library')
+          abort 'Unexpected media provider' unless media['name'] == 'cloudinary'
+          abort 'Use the authenticated picker without embedded credentials' unless media.fetch('config') == {'cloud_name' => 'teapetradotcom'}
+          files = Dir['src/pages/portfolio/lifestyle/*.md']
+          abort 'Expected all three portfolio sections' unless files.size >= 3
+          files.each do |file|
+            data = YAML.safe_load(File.read(file).split(/^---\s*$/, 3).fetch(1), permitted_classes: [Date, Time])
+            urls = data.fetch('galleryImages').flatten.compact
+            abort 'Empty gallery' if urls.empty?
+            urls.each do |url|
+              uri = URI.parse(url)
+              abort 'Invalid gallery origin' unless uri.scheme == 'https' && uri.host == 'res.cloudinary.com' && uri.path.start_with?('/teapetradotcom/image/upload/')
+            end
+            puts "#{file}: #{urls.size} images"
+          end
+          RUBY
