@@ -1,0 +1,79 @@
+name: Configuration safety
+on:
+  pull_request:
+  push:
+    branches: [master, security/remove-tracked-environment]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Validate tracked configuration without printing values
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          paths = subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')
+          for path in filter(None, paths):
+              name = Path(path).name
+              if name == '.env' or (name.startswith('.env.') and name != '.env.example') or (name.startswith('report.') and name.endswith('.json')):
+                  raise SystemExit('Remove tracked environment or diagnostic files')
+              if name == '.env.example':
+                  if Path(path).is_symlink():
+                      raise SystemExit('Environment templates must be regular files')
+                  for line in Path(path).read_text().splitlines():
+                      if line.strip() and (not line.endswith('=') or not line[:-1].isidentifier()):
+                          raise SystemExit('Only empty assignments are allowed in environment templates')
+          expected = {'GOOGLE_ANALYTICS_TRACKING_ID'}
+          template = Path('.env.example').read_text().splitlines()
+          if not all(key+'=' in template for key in expected):
+              raise SystemExit('Missing configuration placeholders')
+          for path in ['.env', '.env.production', 'report.123.json']:
+              subprocess.run(['git', 'check-ignore', '-q', '--', path], check=True)
+          PY
+      - name: Check Gatsby and function syntax
+        run: |
+          node --check gatsby-config.js
+          node --check gatsby-node.js
+          node --check lambda/hello.js
+      - name: Lint CMS YAML and test portfolio data
+        run: |
+          ruby <<'RUBY'
+          require 'yaml'
+          require 'date'
+          require 'uri'
+          settings = YAML.safe_load_file('static/admin/config.yml')
+          media = settings.fetch('media_library')
+          abort 'Unexpected media provider' unless media['name'] == 'cloudinary'
+          abort 'Use the authenticated picker without embedded credentials' unless media.fetch('config') == {'cloud_name' => 'teapetradotcom'}
+          files = Dir['src/pages/portfolio/lifestyle/*.md']
+          abort 'Expected all three portfolio sections' unless files.size >= 3
+          files.each do |file|
+            data = YAML.safe_load(File.read(file).split(/^---\s*$/, 3).fetch(1), permitted_classes: [Date, Time])
+            urls = data.fetch('galleryImages').flatten.compact
+            abort 'Empty gallery' if urls.empty?
+            urls.each do |url|
+              uri = URI.parse(url)
+              abort 'Invalid gallery origin' unless uri.scheme == 'https' && uri.host == 'res.cloudinary.com' && uri.path.start_with?('/teapetradotcom/image/upload/')
+            end
+            puts "#{file}: #{urls.size} images"
+          end
+          RUBY
+      - name: Audit the locked dependency tree and report legacy findings
+        run: |
+          npm audit --package-lock-only --ignore-scripts --legacy-peer-deps --json > "$RUNNER_TEMP/audit.json" || test "$?" = 1
+          node <<'NODE'
+          const data = require(process.env.RUNNER_TEMP + '/audit.json')
+          if (data.error || !data.metadata || !data.vulnerabilities) throw Error('Dependency audit unavailable')
+          console.log(data.metadata.vulnerabilities)
+          const findings = Object.entries(data.vulnerabilities).filter(([,v]) => ['high','critical'].includes(v.severity))
+          if (findings.length) {
+            console.log('::warning::Legacy dependencies still have high or critical findings. See npm audit.')
+            console.log(findings.map(([name,v]) => name+':'+v.severity).join(', '))
+          }
+          NODE

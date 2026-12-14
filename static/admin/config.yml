@@ -9,7 +9,6 @@ media_library:
   name: cloudinary
   config:
     cloud_name: teapetradotcom
-    api_key: 486937579468977
 
 collections:
   - name: "blog"
