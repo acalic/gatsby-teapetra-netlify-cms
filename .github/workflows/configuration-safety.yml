@@ -1,0 +1,43 @@
+name: Configuration safety
+on:
+  pull_request:
+  push:
+    branches: [master, security/remove-tracked-environment]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Validate tracked configuration without printing values
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          paths = subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')
+          for path in filter(None, paths):
+              name = Path(path).name
+              if name == '.env' or (name.startswith('.env.') and name != '.env.example') or (name.startswith('report.') and name.endswith('.json')):
+                  raise SystemExit('Remove tracked environment or diagnostic files')
+              if name == '.env.example':
+                  if Path(path).is_symlink():
+                      raise SystemExit('Environment templates must be regular files')
+                  for line in Path(path).read_text().splitlines():
+                      if line.strip() and (not line.endswith('=') or not line[:-1].isidentifier()):
+                          raise SystemExit('Only empty assignments are allowed in environment templates')
+          expected = {'CLOUDINARY_CLOUD_NAME', 'CLOUDINARY_API_KEY', 'CLOUDINARY_API_SECRET', 'GOOGLE_ANALYTICS_TRACKING_ID'}
+          template = Path('.env.example').read_text().splitlines()
+          if not all(key+'=' in template for key in expected):
+              raise SystemExit('Missing configuration placeholders')
+          for path in ['.env', '.env.production', 'report.123.json']:
+              subprocess.run(['git', 'check-ignore', '-q', '--', path], check=True)
+          PY
+      - name: Check Gatsby and function syntax
+        run: |
+          node --check gatsby-config.js
+          node --check gatsby-node.js
+          node --check lambda/hello.js
