@@ -123,7 +123,7 @@ const PortfolioPost = ({ data }) => {
           </Helmet>
         }
         title={post.frontmatter.title}
-        galleryImages={post.frontmatter.galleryImages}
+        galleryImages={post.fields.galleryImages}
       />
     </Layout>
   );
@@ -145,6 +145,8 @@ export const pageQuery = graphql`
       frontmatter {
         title
         description
+      }
+      fields {
         galleryImages
       }
     }

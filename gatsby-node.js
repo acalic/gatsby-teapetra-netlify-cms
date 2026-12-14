@@ -77,6 +77,15 @@ exports.onCreateNode = ({ node, actions, getNode }) => {
   fmImagesToRelative(node) // convert image paths for gatsby images
 
   if (node.internal.type === `MarkdownRemark`) {
+    // The CMS can mix individual URLs and groups from its multi-image picker.
+    const gallery = node.frontmatter && node.frontmatter.galleryImages
+    if (Array.isArray(gallery)) {
+      createNodeField({
+        node,
+        name: 'galleryImages',
+        value: [].concat(...gallery).filter(url => typeof url === 'string' && url.length > 0),
+      })
+    }
     const value = createFilePath({ node, getNode })
     createNodeField({
       name: `slug`,
