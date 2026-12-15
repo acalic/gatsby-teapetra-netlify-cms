@@ -1,9 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { graphql } from 'gatsby'
-import Helmet from 'react-helmet'
+import { Link, graphql } from 'gatsby'
 
-import AniLink from "gatsby-plugin-transition-link/AniLink";
 
 import Layout from '../components/Layout'
 import BlogRoll from '../components/BlogRoll'
@@ -143,8 +141,8 @@ export const IndexPageTemplate = ({
                   <h1 className="title">{title}</h1>
                   <p className="subtitle">{description}</p>
                   <div className="home-explore">
-                    <AniLink fade to="/portfolio/" className="btn">EXPLORE PORTFOLIO</AniLink>
-                    <AniLink fade to="/musica/biography/" className="btn">EXPLORE MUSICA</AniLink>
+                    <Link to="/portfolio/" className="btn">EXPLORE PORTFOLIO</Link>
+                    <Link to="/musica/biography/" className="btn">EXPLORE MUSICA</Link>
                   </div>
                 </div>
 
@@ -171,13 +169,12 @@ export const IndexPageTemplate = ({
                   </h2>
                   <BlogRoll limit={3} />
                   <div className="is-12 has-text-centered">
-                    <AniLink 
-                      fade 
+                    <Link 
                       to={"/blog"}
                       className="btn"
                     >
                       VIEW ALL STORIES
-                    </AniLink>
+                    </Link>
                   </div>
                 </div>
 
@@ -204,9 +201,6 @@ const IndexPage = ({ data }) => {
 
   return (
     <Layout isHome>
-      <Helmet>
-        <link rel="preconnect" href="https://res.cloudinary.com" />
-      </Helmet>
       <IndexPageTemplate
         title={frontmatter.title}
         description={frontmatter.description}

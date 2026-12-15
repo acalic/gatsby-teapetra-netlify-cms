@@ -1,8 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { graphql, StaticQuery } from 'gatsby'
+import { Link, graphql, StaticQuery } from 'gatsby'
 import PreviewCompatibleImage from './PreviewCompatibleImage'
-import AniLink from "gatsby-plugin-transition-link/AniLink";
 
 export class BlogRoll extends React.Component {
   render() {
@@ -19,8 +18,7 @@ export class BlogRoll extends React.Component {
               className="is-parent column is-4"
               key={post.id}
             >
-              <AniLink 
-                fade 
+              <Link 
                 to={post.fields.slug}
                 className="image-wrap"
               >
@@ -33,7 +31,7 @@ export class BlogRoll extends React.Component {
                   }}
                 />
                 <div className="overlay">{post.frontmatter.title}</div>
-              </AniLink>
+              </Link>
             </article>
           ))}
       </div>

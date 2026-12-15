@@ -1,7 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 import Helmet from "react-helmet";
-import { graphql } from "gatsby";
+import { graphql, Link } from "gatsby";
 import Layout from "../components/Layout";
 import Content, { HTMLContent } from "../components/Content";
 
@@ -73,6 +73,9 @@ export const PortfolioPostTemplate = ({
         <div className="columns">
           <div className="column is-10 is-offset-1 portfolio-post-gallery">
 
+            <nav className="portfolio-return" aria-label="Portfolio navigation">
+              <Link to="/portfolio/">← Back to portfolio</Link>
+            </nav>
             <h1 className="title has-text-weight-bold is-bold-light">
               {title}
             </h1>

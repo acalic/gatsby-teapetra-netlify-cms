@@ -1,8 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { graphql, StaticQuery } from 'gatsby'
+import { Link, graphql, StaticQuery } from 'gatsby'
 import PreviewCompatibleImage from '../components/PreviewCompatibleImage'
-import AniLink from "gatsby-plugin-transition-link/AniLink";
 
 export const PortfolioGallery = ({ data, props }) => {
 
@@ -28,7 +27,7 @@ export const PortfolioGallery = ({ data, props }) => {
       <div className="has-text-centered" style={{ padding: '4rem 1rem' }}>
         <h1>More stories to come</h1>
         <p>There are no published galleries in this category yet.</p>
-        <AniLink fade to="/portfolio/" className="btn">VIEW PORTFOLIO</AniLink>
+        <Link to="/portfolio/" className="btn">VIEW PORTFOLIO</Link>
       </div>
     )
   }
@@ -38,8 +37,7 @@ export const PortfolioGallery = ({ data, props }) => {
       {reduced &&
         reduced.map(({ node: post }) => (
           <article className="is-parent column is-4" key={post.id}>
-            <AniLink 
-              fade 
+            <Link 
               to={post.fields.slug}
               className="image-wrap"
             >
@@ -52,7 +50,7 @@ export const PortfolioGallery = ({ data, props }) => {
                 }}
               />
               <div className="overlay">{post.frontmatter.title}</div>
-            </AniLink>
+            </Link>
           </article>
         ))}
     </div>

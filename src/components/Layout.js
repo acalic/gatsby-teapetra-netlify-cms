@@ -68,6 +68,7 @@ const TemplateWrapper = ({ children, isHome }) => {
         /> */}
 
         <meta name="theme-color" content="#fff" />
+        <link rel="preconnect" href="https://res.cloudinary.com" />
 
         <meta property="og:type" content="business.business" />
         <meta property="og:title" content={title} />
@@ -76,7 +77,7 @@ const TemplateWrapper = ({ children, isHome }) => {
       </Helmet>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar isHome={isHome}/>
-      <main id="main-content">{children}</main>
+      <main id="main-content" tabIndex={-1}>{children}</main>
       <Footer />
       <ScrollUpButton />
     </div>

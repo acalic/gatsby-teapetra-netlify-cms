@@ -3,7 +3,6 @@ import { Link, graphql, StaticQuery } from 'gatsby'
 //import logo from '../img/logo-blue.png'
 import logo1 from '../img/TPlogo1 gold.png'
 import logo2 from '../img/TPlogo1 gold2.png'
-import AniLink from "gatsby-plugin-transition-link/AniLink";
 import { Location } from '@reach/router';
 
 const portfolioCategories = [
@@ -139,16 +138,16 @@ const Navbar = class extends React.Component {
             <div 
               className={"navbar-start has-text-centered "}
             >
-              <AniLink duration={0.4} fade className="navbar-item" to="/">
+              <Link className="navbar-item" to="/">
                 Home
-              </AniLink>
-              <AniLink fade duration={0.4} className="navbar-item" to="/about" activeClassName="active">
+              </Link>
+              <Link className="navbar-item" to="/about" activeClassName="active">
                 About
-              </AniLink>
+              </Link>
               
-              {/* <AniLink fade duration={0.4} className="navbar-item" to="/portfolio" activeClassName="active">
+              {/* <Link className="navbar-item" to="/portfolio" activeClassName="active">
                 Portfolio
-              </AniLink> */}
+              </Link> */}
               
               {categories.length > 0 && (
                 <div {...this.dropdownProps('portfolio')}>
@@ -170,9 +169,9 @@ const Navbar = class extends React.Component {
                     <ul className="dropdown-content">
                       {categories.map(category => (
                         <li key={category.slug}>
-                          <AniLink fade duration={0.4} to={'/portfolio/' + category.slug} activeClassName="active" partiallyActive={true} className="dropdown-item">
+                          <Link to={'/portfolio/' + category.slug} activeClassName="active" partiallyActive={true} className="dropdown-item">
                             {category.label}
-                          </AniLink>
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -197,29 +196,29 @@ const Navbar = class extends React.Component {
                 <div className="dropdown-menu" id="musica-menu">
                   <ul className="dropdown-content">
                     <li>
-                      <AniLink fade duration={0.4} to="/musica/biography" activeClassName="active" partiallyActive={true} className="dropdown-item">
+                      <Link to="/musica/biography" activeClassName="active" partiallyActive={true} className="dropdown-item">
                         Biography
-                      </AniLink>
+                      </Link>
                     </li>
                     <li>
-                      <AniLink fade duration={0.4} to="/musica/videos" activeClassName="active" partiallyActive={true} className="dropdown-item">
+                      <Link to="/musica/videos" activeClassName="active" partiallyActive={true} className="dropdown-item">
                         Videos
-                      </AniLink>
+                      </Link>
                     </li>
                     <li>
-                      <AniLink fade duration={0.4} to="/musica/prices" activeClassName="active" partiallyActive={true} className="dropdown-item">
+                      <Link to="/musica/prices" activeClassName="active" partiallyActive={true} className="dropdown-item">
                         Repertoire
-                      </AniLink>
+                      </Link>
                     </li>
                   </ul>
                 </div>
               </div>
-              <AniLink fade duration={0.4} className="navbar-item" to="/blog" activeClassName="active" partiallyActive={true}>
+              <Link className="navbar-item" to="/blog" activeClassName="active" partiallyActive={true}>
                 Blog
-              </AniLink>
-              <AniLink fade duration={0.4} className="navbar-item" to="/contact" activeClassName="active">
+              </Link>
+              <Link className="navbar-item" to="/contact" activeClassName="active">
                 Contact
-              </AniLink>
+              </Link>
               {/* <Link className="navbar-item" to="/contact/examples">
                 Form Examples
               </Link> */}

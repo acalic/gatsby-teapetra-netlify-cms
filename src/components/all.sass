@@ -1774,3 +1774,35 @@ button.button.is-link
 
   .page-contact .contact-form-header
     margin-bottom: 1.75rem
+
+// Keep browsing immediate and use small interaction cues rather than route animations.
+.portfolio-return
+  margin-bottom: 1.25rem
+
+  a
+    color: $primary
+    font-size: .9rem
+    text-decoration: underline
+    text-underline-offset: 3px
+
+.blog .image-wrap .overlay
+  opacity: 1
+  top: auto
+  bottom: 0
+  height: auto
+  padding: .65rem .85rem
+  background: rgba(0,0,0,.72)
+  border-radius: 0 0 5px 5px
+
+.blog .image-wrap:hover .overlay,
+.blog .image-wrap:focus-within .overlay
+  background: rgba(0,0,0,.88)
+
+.blog .image-wrap
+  background: #f7f5f0
+
+  &:focus-visible
+    outline-offset: 3px
+
+#main-content:focus
+  outline: none
