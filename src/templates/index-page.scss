@@ -54,3 +54,49 @@
 
     position: relative;
 }
+
+@media screen and (min-width: 1024px) {
+    .navbar.is-home {
+        overflow-x: clip;
+
+        .navbar-menu {
+            position: relative;
+            isolation: isolate;
+
+            &::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 50%;
+                width: 100vw;
+                transform: translateX(-50%);
+                z-index: -1;
+                pointer-events: none;
+                background: rgba(0, 0, 0, .28);
+                border-top: 1px solid rgba(208, 178, 98, .24);
+                border-bottom: 1px solid rgba(208, 178, 98, .24);
+                -webkit-backdrop-filter: blur(4px);
+                backdrop-filter: blur(4px);
+            }
+
+            .navbar-start > .navbar-item {
+                color: #fff;
+
+                &:hover, &:focus, &:focus-within {
+                    color: #eed189 !important;
+                }
+            }
+        }
+    }
+}
+
+.header-carousel .image-gallery {
+    .image-gallery-left-nav, .image-gallery-right-nav {
+        opacity: .35;
+
+        &:hover, &:focus {
+            opacity: .8;
+        }
+    }
+}
