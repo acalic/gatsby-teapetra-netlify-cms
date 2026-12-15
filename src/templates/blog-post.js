@@ -14,6 +14,7 @@ export const BlogPostTemplate = ({
   dateTime,
   tags,
   title,
+  editorialGallery = false,
   helmet,
 }) => {
   const PostContent = contentComponent || Content
@@ -31,7 +32,7 @@ export const BlogPostTemplate = ({
           <h1 className="title">{title}</h1>
           {hasDescription && <p className="blog-article-description">{description}</p>}
         </header>
-        <PostContent className="article-media blog-article-body" content={content} />
+        <PostContent className={"article-media blog-article-body" + (editorialGallery || /^samo moment$/i.test(title || "") ? " story-photo-essay" : "")} content={content} />
         {tags && tags.length > 0 && (
           <section className="post-tags" aria-label="Article tags">
             <h2>Tags</h2>
@@ -60,6 +61,7 @@ BlogPostTemplate.propTypes = {
   dateTime: PropTypes.string,
   tags: PropTypes.arrayOf(PropTypes.string),
   title: PropTypes.string,
+  editorialGallery: PropTypes.bool,
   helmet: PropTypes.object,
 }
 
@@ -85,6 +87,7 @@ const BlogPost = ({ data }) => {
         }
         tags={post.frontmatter.tags}
         title={post.frontmatter.title}
+        editorialGallery={/\/2020-05-21-samo-moment\/?$/.test(post.fields.slug)}
       />
     </Layout>
   )
@@ -103,6 +106,7 @@ export const pageQuery = graphql`
     markdownRemark(id: { eq: $id }) {
       id
       html
+      fields { slug }
       frontmatter {
         date(formatString: "MMMM DD, YYYY")
         dateTime: date(formatString: "YYYY-MM-DD")

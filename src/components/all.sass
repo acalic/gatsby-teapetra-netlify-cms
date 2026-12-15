@@ -1343,3 +1343,39 @@ button.button.is-link
 
     .blog-article-body img:not(.gatsby-resp-image-image)
       max-height: 60vh
+
+// Samo Moment: alternate prose and media, and group the closing photographs.
+.blog-article .story-photo-essay
+  > p
+    margin-bottom: 1.15rem
+
+  > p > a[href*="youtube.com"]
+    display: inline-block
+    padding: .35rem 0
+    color: $primary
+    text-decoration: underline
+    text-underline-offset: 3px
+
+  > p > img:not(.gatsby-resp-image-image)
+    margin: 1.25rem auto
+    max-height: 55vh
+
+  > p:last-child
+    display: grid
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+    align-items: start
+    gap: .75rem
+    margin: 2rem 0 0
+
+    > img:not(.gatsby-resp-image-image)
+      display: block
+      width: 100%
+      height: auto
+      max-height: none
+      margin: 0
+      object-fit: contain
+
+@media screen and (max-width: 600px)
+  .blog-article .story-photo-essay > p:last-child
+    grid-template-columns: 1fr
+    gap: 1rem
