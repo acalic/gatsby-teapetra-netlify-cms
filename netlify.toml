@@ -53,3 +53,16 @@
   to = "/tags/"
   status = 301
   force = true
+
+# Archived demo: do not expose the former CMS interface or its assets.
+[[redirects]]
+  from = "/admin"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/admin/*"
+  to = "/"
+  status = 302
+  force = true

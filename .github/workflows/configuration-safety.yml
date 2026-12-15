@@ -47,7 +47,7 @@ jobs:
           require 'yaml'
           require 'date'
           require 'uri'
-          settings = YAML.safe_load_file('static/admin/config.yml')
+          settings = YAML.safe_load_file('src/cms/config.yml')
           media = settings.fetch('media_library')
           abort 'Unexpected media provider' unless media['name'] == 'cloudinary'
           abort 'Use the authenticated picker without embedded credentials' unless media.fetch('config') == {'cloud_name' => 'teapetradotcom'}

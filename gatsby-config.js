@@ -72,12 +72,7 @@ module.exports = {
         }
       }
     },
-    {
-      resolve: 'gatsby-plugin-netlify-cms',
-      options: {
-        modulePath: `${__dirname}/src/cms/cms.js`,
-      },
-    },
+    // Archived demo: CMS interface is intentionally not built.
     {
       resolve: 'gatsby-plugin-exclude',
       options: { paths: ['/products/', '/gallery/', '/contact/examples/', '/contact/file-upload/'] },
