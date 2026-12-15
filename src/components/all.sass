@@ -736,15 +736,6 @@ button.button.is-link
   padding: 0
   cursor: pointer
 
-.navbar .dropdown-content a
-  color: $body-color
-
-  &:hover,
-  &:focus,
-  &.active
-    color: $primary
-
-.navbar .dropdown-content a.active .dropdown-item,
 .navbar .dropdown-trigger .active
   color: $primary
 
@@ -1492,6 +1483,9 @@ button.button.is-link
     margin: 0
     padding: 0
 
+  li + li
+    margin-top: 2px
+
   a.dropdown-item
     display: block
     padding: .65rem .85rem
@@ -1506,14 +1500,20 @@ button.button.is-link
     text-align: left
     transition: background .18s ease, color .18s ease
 
-    &:hover,
-    &:focus-visible,
+    // The current page uses text emphasis; only interaction adds a background.
     &.active
+      color: $primary
+      font-weight: 500
+      background: transparent
+      box-shadow: none
+
+    &:hover,
+    &:focus-visible
       background: #f7f3eb
       color: $bronze-dark
 
-    &.active
-      box-shadow: inset 2px 0 0 $primary
+    &:focus-visible
+      outline-offset: -2px
 
 @media screen and (min-width: 1024px)
   .navbar .navbar-item.dropdown
