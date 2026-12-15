@@ -13,20 +13,23 @@ const TagsPage = ({
   },
 }) => (
   <Layout>
-    <section className="section">
+    <section className="section tag-index">
       <Helmet title={`Tags | ${title}`} />
       <div className="container content">
         <div className="columns">
-          <div
-            className="column is-10 is-offset-1"
-            style={{ marginBottom: '6rem' }}
-          >
-            <h1 className="title is-size-2 is-bold-light">Tags</h1>
-            <ul className="taglist">
+          <div className="column is-10 is-offset-1">
+            <div className="tag-navigation">
+              <Link to="/blog/">← Back to blog</Link>
+            </div>
+            <header className="tag-heading">
+              <h1 className="title">Browse by tag</h1>
+              <p>Explore stories by topic.</p>
+            </header>
+            <ul className="taglist tag-chips">
               {group.map(tag => (
                 <li key={tag.fieldValue}>
                   <Link to={`/tags/${kebabCase(tag.fieldValue)}/`}>
-                    {tag.fieldValue} ({tag.totalCount})
+                    {tag.fieldValue} <span className="tag-count">{tag.totalCount}</span>
                   </Link>
                 </li>
               ))}
@@ -47,7 +50,7 @@ export const tagPageQuery = graphql`
         title
       }
     }
-    allMarkdownRemark(limit: 1000) {
+    allMarkdownRemark(limit: 1000, filter: { frontmatter: { templateKey: { eq: "blog-post" }, postvisible: { eq: true } } }) {
       group(field: frontmatter___tags) {
         fieldValue
         totalCount

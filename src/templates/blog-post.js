@@ -28,9 +28,9 @@ export const BlogPostTemplate = ({
             <p>{description}</p>
             <PostContent className="article-media" content={content} />
             {tags && tags.length ? (
-              <div style={{ marginTop: `4rem` }}>
+              <div className="post-tags">
                 <h4>Tags</h4>
-                <ul className="taglist">
+                <ul className="taglist tag-chips">
                   {tags.map(tag => (
                     <li key={tag + `tag`}>
                       <Link to={`/tags/${kebabCase(tag)}/`}>{tag}</Link>

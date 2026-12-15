@@ -1176,3 +1176,75 @@ button.button.is-link
 
       a
         min-height: 48px
+
+// Blog taxonomy: matching editorial cards and lightweight bronze tag links.
+.tag-results,
+.tag-index
+  min-height: 42vh
+  padding-bottom: 3rem
+
+.tag-navigation
+  display: flex
+  flex-wrap: wrap
+  gap: .75rem 1.5rem
+  margin-bottom: 1.75rem
+
+  a
+    color: $primary
+    font-size: .9rem
+    text-decoration: underline
+    text-underline-offset: 3px
+
+.tag-heading
+  margin-bottom: 1.75rem
+
+  h1.title
+    margin-bottom: .35rem
+
+  p
+    color: #666
+
+.tag-results .blog .image-wrap .overlay
+  opacity: 1
+  top: auto
+  height: auto
+  padding: .65rem
+  background: rgba(0,0,0,.72)
+
+.tag-results .blog .image-wrap:hover .overlay
+  background: rgba(0,0,0,.88)
+
+.content .tag-chips
+  gap: .65rem
+  margin: 0
+
+  li
+    margin: 0
+    padding: 0
+
+    a
+      display: inline-flex
+      align-items: center
+      gap: .65rem
+      min-height: 44px
+      padding: .5rem .85rem
+      color: $primary
+      border: 1px solid rgba($primary,.45)
+      border-radius: 3px
+
+      &:hover
+        color: #fff
+        background: $primary
+
+  .tag-count
+    font-size: .8em
+
+.post-tags
+  margin-top: 2.5rem
+  padding-top: 1.25rem
+  border-top: 1px solid rgba($primary,.25)
+
+@media screen and (max-width: 768px)
+  .tag-results,
+  .tag-index
+    padding-top: 1.5rem

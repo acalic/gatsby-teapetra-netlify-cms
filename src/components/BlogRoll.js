@@ -4,7 +4,7 @@ import { graphql, StaticQuery } from 'gatsby'
 import PreviewCompatibleImage from './PreviewCompatibleImage'
 import AniLink from "gatsby-plugin-transition-link/AniLink";
 
-class BlogRoll extends React.Component {
+export class BlogRoll extends React.Component {
   render() {
     const { data, limit } = this.props
     const { edges: posts } = data.allMarkdownRemark
