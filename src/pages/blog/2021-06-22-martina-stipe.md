@@ -23,8 +23,8 @@ U toj velikoj crkvi ono što sam osjetila je ljubav. Ljubav, koja je jedina vrij
 ## Repertoar za ovakva klasična vjenčanja je (prijedlog):
 
 - **ULAZ:** Ti dižeš me
-- **PRSTENJE:** [Hvalospjev ljubavi](https://www.youtube.com/watch?v=tqXQsCz6CB4)
-- **PRIČEST:** [Evo me (na tvojim rukama)](https://www.youtube.com/watch?v=BO05u9Mu-pY)
-- **IZLAZAK:** [Srce predajem ti](https://www.youtube.com/watch?v=W8Vd1VdXcbg)
+- **PRSTENJE:** Hvalospjev ljubavi
+- **PRIČEST:** Evo me (na tvojim rukama)
+- **IZLAZAK:** Srce predajem ti
 
 [![Ti dižeš me — note za violinu](https://res.cloudinary.com/teapetradotcom/image/upload/v1624389618/3%20sekcija/you-raise-me-up-violin-1-728_c9oolf.jpg "Ti dižeš me")](https://res.cloudinary.com/teapetradotcom/image/upload/v1624389618/3%20sekcija/you-raise-me-up-violin-1-728_c9oolf.jpg)

@@ -1086,7 +1086,7 @@ button.button.is-link
       order: 1
       margin: 1rem 0 0
 
-// Music videos: keep the CMS links as ordinary accessible links, not embedded players.
+// Archived video titles: non-interactive labels, with no external destinations.
 .music-videos-content
   display: grid
   grid-template-columns: repeat(2, minmax(0, 1fr))
@@ -1103,50 +1103,20 @@ button.button.is-link
     padding: 0
 
     li
-      margin: 0
-      min-width: 0
-
-    a
       display: flex
       align-items: center
-      gap: .85rem
-      min-height: 76px
-      height: 100%
+      justify-content: center
+      text-align: center
+      min-height: 64px
+      margin: 0
       padding: .8rem 1rem
-      border: 1px solid rgba($primary, .16)
+      min-width: 0
+      border: 1px solid rgba($primary,.16)
       border-radius: 6px
       background: #faf9f6
       color: $body-color
       font-size: .95rem
-      font-weight: 500
       line-height: 1.45
-      text-decoration: none
-      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease
-
-      &::before
-        content: ""
-        width: 38px
-        height: 38px
-        flex: 0 0 38px
-        border: 1px solid rgba($primary, .3)
-        border-radius: 50%
-        background-color: #fff
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2380621e' d='M6 3.5 12 8 6 12.5Z'/%3E%3C/svg%3E")
-        background-position: center
-        background-size: 19px 19px
-        background-repeat: no-repeat
-        transition: background-color .2s ease, border-color .2s ease
-
-      &:hover,
-      &:focus-visible
-        background: #fff
-        border-color: rgba($primary, .55)
-        color: $bronze-dark
-        box-shadow: 0 3px 14px rgba(43,37,35,.06)
-
-        &::before
-          background-color: #f3ead4
-          border-color: $primary
 
   > p
     margin: 0
@@ -1165,9 +1135,6 @@ button.button.is-link
     > ul:first-child
       grid-template-columns: 1fr
       gap: .5rem
-
-      a
-        min-height: 64px
 
 // Blog taxonomy: matching editorial cards and lightweight bronze tag links.
 .tag-results,
@@ -2015,3 +1982,8 @@ button.button.is-link
     > ul,
     > p:last-child
       grid-template-columns: minmax(0, 1fr)
+
+.archived-video-note
+  color: #666
+  font-size: .9rem
+  margin-bottom: 1.25rem

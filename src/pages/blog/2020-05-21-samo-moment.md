@@ -24,18 +24,18 @@ Tko stoji iza ovih misli? **Josip Sušić.** Sretneš li ga u društvu dobiti ć
 
 ## Glazba
 
-- [**GALEB I JA** — YouTube](https://www.youtube.com/watch?v=74fObw1hZFU)
-- [**NA OMIŠKOJ STINI** — YouTube](https://www.youtube.com/watch?v=JYX6m07zGEg)
-- [**LIBAR** — YouTube](https://www.youtube.com/watch?v=g3alm_8u3Pw)
-- [**ONA VOLI LJUBAV** — YouTube](https://www.youtube.com/watch?v=AwooK_TLEcA)
+- GALEB I JA
+- NA OMIŠKOJ STINI
+- LIBAR
+- ONA VOLI LJUBAV
 
 Ne, nisam s njim provela nikakav intervju već provela sate šutnje i razgovora na vjenčanjima kojima smo svirali. Kada smo 2013. započimali, **wedding music** (kojim se bavim), nije tražio objave, slike i videa (marketinšku notu). S toga, nemamo fotografija ni zajednički videa, ali imamo 3 spota
 
 ## Zajednički spotovi
 
-- [Video 1 — YouTube](https://www.youtube.com/watch?v=1i2El51uwf0)
-- [Video 2 — YouTube](https://www.youtube.com/watch?v=0JuNQtgVA78)
-- [Video 3 — YouTube](https://www.youtube.com/watch?v=GXo5GwcvJEE) u suradnji s **Anom Opačak**
+- Video 1
+- Video 2
+- Video 3 u suradnji s **Anom Opačak**
 
 Zvonce je zasviralo. Vrijeme je za upaliti mikrofone i kamere i snimiti nove stvari. Možda skupa, moža solo. Tko zna.
 

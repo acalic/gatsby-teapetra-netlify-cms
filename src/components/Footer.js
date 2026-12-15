@@ -20,7 +20,7 @@ const Footer = class extends React.Component {
               TeaPetra 2020.
             </div>
             <div className="column" style={{padding: 0}}>
-              croatian/ worldwide/ artist at all
+              Archived portfolio demo · No bookings or enquiries
             </div>
             <div className="column social-icons">
               <span className="social-icon" title="Instagram — inactive in this demo">

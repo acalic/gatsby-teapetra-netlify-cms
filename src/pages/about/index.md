@@ -3,7 +3,7 @@ templateKey: about-page
 title: Being Tea Petra
 mainimage: https://res.cloudinary.com/teapetradotcom/image/upload/v1597688953/1D1A5768_s88wum.jpg
 ---
-Moje ime je Tea Petra Debak, stravstvena violinistica sa aspiracijama da jednog dana dotakne zvijezde
+Moje ime je Petra, stravstvena violinistica sa aspiracijama da jednog dana dotakne zvijezde
 
 **OBOŽAVAM:** plesati, šetati, čitati, pisati, pozirati pred kamerom, svirati, argumentirati, idealizirati, brainstormati, analizirati, voliti, nadati se, ljubiti, istraživati, slušati, jesti
 

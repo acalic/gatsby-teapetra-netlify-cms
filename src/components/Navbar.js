@@ -111,7 +111,7 @@ const Navbar = class extends React.Component {
         <div className="container">
           <div className="navbar-brand">
             <Link to="/" className="navbar-item" title="Logo">
-              <img className="logo" src={this.props.isHome ? logo2 : logo1} alt="teapetra.com"/>
+              <img className="logo" src={this.props.isHome ? logo2 : logo1} alt="TeaPetra"/>
             </Link>
             {/* Hamburger menu */}
             <button
