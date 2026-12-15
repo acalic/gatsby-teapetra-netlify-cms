@@ -6,7 +6,7 @@ import Layout from '../components/Layout'
 import Content, { HTMLContent } from '../components/Content'
 //import PreviewCompatibleImage from '../components/PreviewCompatibleImage'
 
-export const MusicaPageTemplate = ({ title, content, contentComponent, isRepertoire = false }) => {
+export const MusicaPageTemplate = ({ title, content, contentComponent, isRepertoire = false, isBiography = false }) => {
   const PageContent = contentComponent || Content
 
   return (
@@ -20,7 +20,7 @@ export const MusicaPageTemplate = ({ title, content, contentComponent, isReperto
               </h1>
               <div className="page-musica-content">
 
-                  <PageContent className={"content article-media" + (isRepertoire || /^repertoar$/i.test(title || "") ? " repertoire-content" : "")} content={content} />
+                  <PageContent className={"content article-media" + (isRepertoire || /^repertoar$/i.test(title || "") ? " repertoire-content" : "") + (isBiography || /^bio$/i.test(title || "") ? " biography-content" : "")} content={content} />
 
               </div>
             </div>
@@ -36,6 +36,7 @@ MusicaPageTemplate.propTypes = {
   content: PropTypes.string,
   contentComponent: PropTypes.func,
   isRepertoire: PropTypes.bool,
+  isBiography: PropTypes.bool,
 }
 
 const MusicaPage = ({ data }) => {
@@ -51,6 +52,7 @@ const MusicaPage = ({ data }) => {
         contentComponent={HTMLContent}
         title={post.frontmatter.title}
         isRepertoire={/^\/musica\/prices\/?$/.test(post.fields.slug)}
+        isBiography={/^\/musica\/biography\/?$/.test(post.fields.slug)}
         content={post.html}
       />
     </Layout>

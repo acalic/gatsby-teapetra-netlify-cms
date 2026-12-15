@@ -1066,3 +1066,38 @@ button.button.is-link
   .btn-scrolltop
     right: .85rem
     bottom: .85rem
+
+// Music biography: keep the CMS image and prose editable, with a balanced editorial layout.
+.biography-content
+  > p
+    margin-bottom: 1.15rem
+
+  > p:first-child
+    margin-top: 0
+
+    img
+      width: 100%
+      height: auto
+      max-height: 65vh
+      object-fit: contain
+
+@media screen and (min-width: 769px)
+  .biography-content
+    display: flow-root
+
+    > p:first-child
+      float: right
+      width: 43%
+      margin: 0 0 1.5rem 2.5rem
+
+    > :not(:first-child)
+      margin-right: calc(43% + 2.5rem)
+
+@media screen and (max-width: 768px)
+  .biography-content
+    display: flex
+    flex-direction: column
+
+    > p:first-child
+      order: 1
+      margin: 1rem 0 0
