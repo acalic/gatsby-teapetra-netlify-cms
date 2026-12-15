@@ -946,20 +946,30 @@ button.button.is-link
     transform: translateY(0)
 
 // Repertoire is still ordinary CMS Markdown: its opening portrait sits beside the song lists.
-.repertoire-content
+.content.repertoire-content
   h2
     color: $primary
-    font-size: 1.2rem !important
-    margin: 0 0 .75rem
-    padding-bottom: .5rem
+    font-size: 1.1rem !important
+    margin: 0 0 .55rem
+    padding-bottom: .4rem
     border-bottom: 1px solid rgba($primary, .35)
 
   ul
-    margin: 0 0 2rem 1.15rem
+    margin: 0 0 1.25rem 1.15rem
+    font-size: .9rem
 
-    li
-      margin: .4rem 0
-      line-height: 1.6
+    li,
+    li + li
+      margin: .12rem 0
+      line-height: 1.45
+
+@media screen and (max-width: 768px)
+  .content.repertoire-content ul
+    font-size: .95rem
+
+    li,
+    li + li
+      margin: .15rem 0
 
 @media screen and (min-width: 769px)
   .repertoire-content
@@ -987,8 +997,8 @@ button.button.is-link
   .repertoire-content > :first-child
     margin-bottom: 2rem
 
-  .repertoire-content h2
-    margin-top: 1rem
+  .content.repertoire-content h2
+    margin-top: .75rem
 
 // Homepage editorial section: preserve the existing photography and copy.
 .home-editorial
