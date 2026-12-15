@@ -2,7 +2,8 @@
 @import "~animate.css/animate.min.css"
 
 // Config vars
-$primary: #2d7aa4
+$primary: #80621e
+$link: $primary
 $primary-invert: #fff
 
 $body-color: #333
@@ -84,7 +85,7 @@ hr.separator
     color: rgba(#fff, 0.8)
 
     &:hover
-      color: #3a98cc !important
+      color: #eed189 !important
 
 .navbar
   background: transparent !important
@@ -659,3 +660,19 @@ label.radio label
 
 .hidden
   display: none !important
+
+@media screen and (min-width: 1024px)
+  .navbar:not(.is-home)
+    .container
+      width: 100%
+      max-width: none
+      padding: 8px 3vw
+      flex-direction: row !important
+      justify-content: space-between
+
+    .navbar-brand .logo
+      width: 115px
+      margin: 0
+
+    .navbar-menu
+      flex-grow: 0
