@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { kebabCase } from 'lodash'
+import { normalizeTags, tagLabel } from '../utils/tags'
 import Helmet from 'react-helmet'
 import { graphql, Link } from 'gatsby'
 import Layout from '../components/Layout'
@@ -18,6 +18,7 @@ export const BlogPostTemplate = ({
   helmet,
 }) => {
   const PostContent = contentComponent || Content
+  const canonicalTags = normalizeTags(tags)
   const hasDescription = description && description.trim() && !/^\*+$/.test(description.trim())
 
   return (
@@ -33,13 +34,13 @@ export const BlogPostTemplate = ({
           {hasDescription && <p className="blog-article-description">{description}</p>}
         </header>
         <PostContent className={"article-media blog-article-body" + (editorialGallery || /^samo moment$/i.test(title || "") ? " story-photo-essay" : "")} content={content} />
-        {tags && tags.length > 0 && (
+        {canonicalTags.length > 0 && (
           <section className="post-tags" aria-label="Article tags">
             <h2>Tags</h2>
             <ul className="taglist tag-chips">
-              {tags.map(tag => (
+              {canonicalTags.map(tag => (
                 <li key={tag}>
-                  <Link to={`/tags/${kebabCase(tag)}/`}>{tag}</Link>
+                  <Link to={`/tags/${tag}/`}>{tagLabel(tag)}</Link>
                 </li>
               ))}
             </ul>

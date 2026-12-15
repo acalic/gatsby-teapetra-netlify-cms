@@ -10,7 +10,9 @@ description: >+
 postvisible: true
 featuredimage: https://res.cloudinary.com/teapetradotcom/image/upload/v1624387959/3%20sekcija/_MG_2633_dyaeaw.jpg
 tags:
-  - "#wedding #weddingmusic #trio"
+  - wedding
+  - wedding-music
+  - trio
 ---
 U ljeto 2021. napokon se vraćamo vjenčanjima. No, u malo drugačijem obliku. Forma vjenčanja zvana **elopement** vjenčanja (mala vjenčanja do 50 ljudi) meni su najdraža. Takvo je bilo i ovo koje smo održali u crkvi Presveto Srce Isusovo u Splitu na Visokoj za Martinu i Stipu.
 

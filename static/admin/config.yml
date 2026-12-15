@@ -24,7 +24,7 @@ collections:
       - {label: "Post visible", name: "postvisible", widget: "boolean"}
       - {label: "Featured Image", name: "featuredimage", widget: image}
       - {label: "Body", name: "body", widget: "markdown"}
-      - {label: "Tags", name: "tags", widget: "list"}
+      - {label: "Tags", name: "tags", widget: "list", hint: "Use one topic per item, e.g. Music or Wedding music. Hashtags are not needed."}
 
   - name: "pages"
     label: "Pages"

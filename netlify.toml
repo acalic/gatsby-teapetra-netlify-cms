@@ -40,3 +40,16 @@
   to = "/contact/"
   status = 301
   force = true
+
+# Legacy combined hashtag routes now lead to the corrected tag directory.
+[[redirects]]
+  from = "/tags/ecofriendly-sustainablewedding-sustainableevent/*"
+  to = "/tags/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tags/wedding-weddingmusic-trio/*"
+  to = "/tags/"
+  status = 301
+  force = true

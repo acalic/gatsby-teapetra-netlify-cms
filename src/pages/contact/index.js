@@ -24,16 +24,17 @@ export default class Index extends React.Component {
         <section className="section page-contact">
           <div className="container">
             <div className="columns">
-              <div className="content column is-6">
-                {/* <h1>Contact</h1> */}
+              <div className="content column is-10 contact-form-column">
+                <h1 className="title">Contact</h1>
+                <p className="contact-form-note">Fields marked with * are required.</p>
                 <form method="post" onSubmit={this.handleSubmit}>
                   <noscript>
                     <p role="status">This archived demo does not accept messages.</p>
                   </noscript>
-                  <fieldset disabled={!this.state.ready} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
+                  <fieldset className="contact-form-grid" disabled={!this.state.ready}>
                     <div className="field">
                     <label className="label" htmlFor={'name_surname'}>
-                      NAME(S) & SURNAME(S)
+                      NAME(S) & SURNAME(S) *
                     </label>
                     <div className="control">
                       <input
@@ -48,7 +49,7 @@ export default class Index extends React.Component {
                   </div>
                   <div className="field">
                     <label className="label" htmlFor={'email'}>
-                      E-MAIL
+                      E-MAIL *
                     </label>
                     <div className="control">
                       <input
@@ -63,7 +64,7 @@ export default class Index extends React.Component {
                   </div>
                   <div className="field">
                     <label className="label" htmlFor={'phone'}>
-                      PHONE NUMBER
+                      PHONE NUMBER <span className="optional-label">(optional)</span>
                     </label>
                     <div className="control">
                       <input
@@ -71,14 +72,13 @@ export default class Index extends React.Component {
                         type={'tel'}
                         name={'phone'}
                         id={'phone'}
-                        required={true}
                         aria-label="Phone number"
                       />
                     </div>
                   </div>
                   <div className="field">
                     <label className="label" htmlFor={'date'}>
-                      DESIRED DATE
+                      DESIRED DATE <span className="optional-label">(optional)</span>
                     </label>
                     <div className="control">
                       <input
@@ -86,14 +86,13 @@ export default class Index extends React.Component {
                         type={'date'}
                         name={'date'}
                         id={'date'}
-                        required={true}
                         aria-label="Desired date"
                       />
                     </div>
                   </div>
                   <div className="field">
                     <label className="label" htmlFor={'location'}>
-                      DESIRED LOCATION
+                      DESIRED LOCATION <span className="optional-label">(optional)</span>
                     </label>
                     <div className="control">
                       <input
@@ -101,18 +100,15 @@ export default class Index extends React.Component {
                         type={'text'}
                         name={'location'}
                         id={'location'}
-                        required={true}
                         aria-label="Desired location"
                       />
                     </div>
                   </div>
                   <div className="field">
-                    <label className="label" htmlFor={'services'}>
-                      WHAT SERVICES ARE YOU INTERESTED IN
-                    </label>
-                    <div className="control radio-group">
+                    <div className="label" id="services-label">SERVICES <span className="optional-label">(optional)</span></div>
+                    <div className="control radio-group" role="group" aria-labelledby="services-label">
                       <label className="radio">
-                        <input type={'radio'} id={'services-1'} name={'services'} value={'music'} defaultChecked aria-label="Music"/>
+                        <input type={'radio'} id={'services-1'} name={'services'} value={'music'} aria-label="Music"/>
                         <span>Music</span>
                       </label>
                       <label className="radio">
@@ -123,7 +119,7 @@ export default class Index extends React.Component {
                   </div>
                   <div className="field">
                     <label className="label" htmlFor={'find'}>
-                      HOW DID YOU FIND ME
+                      HOW DID YOU FIND ME <span className="optional-label">(optional)</span>
                     </label>
                     <div className="control">
                       <input
@@ -131,7 +127,6 @@ export default class Index extends React.Component {
                         type={'text'}
                         name={'find'}
                         id={'find'}
-                        required={true}
                         placeholder={'Instagram, Facebook, Web site, Friend of yours, LinkedIn'}
                         aria-label="How did you find me"
                       />
@@ -139,7 +134,7 @@ export default class Index extends React.Component {
                   </div>
                   <div className="field">
                     <label className="label" htmlFor={'social'}>
-                      YOUR INSTAGRAM OR FACEBOOK
+                      YOUR INSTAGRAM OR FACEBOOK <span className="optional-label">(optional)</span>
                     </label>
                     <div className="control">
                       <input
@@ -147,23 +142,20 @@ export default class Index extends React.Component {
                         type={'text'}
                         name={'social'}
                         id={'social'}
-                        required={true}
-                        placeholder={'Let\'s conect'}
+                        placeholder={'Social profile (optional)'}
                         aria-label="Your Instagram or Facebook"
                       />
                     </div>
                   </div>
-                  <div className="field">
-                    <label className="label" htmlFor={'style'}>
-                      YOUR DREAM STYLE
-                    </label>
-                    <div className="control radio-group dream-style">
+                  <div className="field contact-full-width">
+                    <div className="label" id="style-label">YOUR DREAM STYLE <span className="optional-label">(optional)</span></div>
+                    <div className="control radio-group dream-style" role="group" aria-labelledby="style-label">
                       <label className="radio">
                         <input type={'radio'} id={'style-1'} name={'style'} value={'boho'} aria-label="Boho"/>
                         <span>Boho</span>
                       </label>
                       <label className="radio">
-                        <input type={'radio'} id={'style-2'} name={'style'} value={'classic'} aria-label="Classic" defaultChecked/>
+                        <input type={'radio'} id={'style-2'} name={'style'} value={'classic'} aria-label="Classic"/>
                         <span>Classic</span>
                       </label>
                       <label className="radio">
@@ -178,9 +170,9 @@ export default class Index extends React.Component {
                   </div>
 
 
-                  <div className="field">
+                  <div className="field contact-full-width">
                     <label className="label" htmlFor={'message'}>
-                      MESSAGE
+                      MESSAGE *
                     </label>
                     <div className="control">
                       <textarea
@@ -192,7 +184,7 @@ export default class Index extends React.Component {
                       />
                     </div>
                   </div>
-                  <div className="field">
+                  <div className="field contact-full-width">
                     <button className="button is-link" type="submit">
                       SEND
                     </button>

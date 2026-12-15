@@ -1396,3 +1396,63 @@ button.button.is-link
   .blog-article .story-photo-essay > p:last-child
     grid-template-columns: 1fr
     gap: 1rem
+
+// Compact contact form: all original fields, with optional details clearly identified.
+.page-contact
+  .contact-form-column
+    width: 100%
+    max-width: 860px
+
+  .contact-form-note
+    color: #666
+    font-size: .9rem
+    margin-bottom: 2rem
+
+  .contact-form-grid
+    display: grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    gap: 1.65rem 2rem
+    border: 0
+    padding: 0
+    margin: 0
+    min-width: 0
+
+    .field
+      min-width: 0
+      margin: 0
+
+    .contact-full-width
+      grid-column: 1 / -1
+
+    .label
+      font-size: .9rem
+
+    .optional-label
+      font-size: .8rem
+      color: #666
+      font-weight: 400
+      text-transform: none
+
+    .radio-group
+      display: flex
+      flex-wrap: wrap
+      gap: .75rem 1rem
+
+      .radio
+        margin: 0
+
+    .textarea
+      min-height: 120px
+
+.content .tag-chips li
+  min-width: 0
+  max-width: 100%
+
+  a
+    max-width: 100%
+    overflow-wrap: anywhere
+
+@media screen and (max-width: 768px)
+  .page-contact .contact-form-grid
+    grid-template-columns: minmax(0, 1fr)
+    gap: 1.4rem

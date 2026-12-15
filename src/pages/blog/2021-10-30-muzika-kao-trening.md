@@ -6,7 +6,7 @@ description: "***"
 postvisible: true
 featuredimage: https://res.cloudinary.com/teapetradotcom/image/upload/v1635626286/%C4%8Clanak/_MG_6335_bnrnfz.jpg
 tags:
-  - MUSIC
+  - music
 ---
 Muzika je kao trening. Što ju se više prakticira postaješ prilagodljivi. Što si dalje od nje, želja za istom traži svoje. No, ne stagniraš kada ne vježbaš već je cilj kanalizirati iskustvo u slušanje muzike, zapisivanje nota ili čitanje o muzici. Sve je u mindsetu.
 

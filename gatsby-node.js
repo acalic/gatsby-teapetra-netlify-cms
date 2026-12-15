@@ -1,5 +1,6 @@
 const _ = require('lodash')
 const path = require('path')
+const { normalizeTags } = require('./src/utils/tags')
 const { createFilePath } = require('gatsby-source-filesystem')
 const { fmImagesToRelative } = require('gatsby-remark-relative-images')
 
@@ -14,6 +15,7 @@ exports.createPages = ({ actions, graphql }) => {
             id
             fields {
               slug
+              canonicalTags
             }
             frontmatter {
               tags
@@ -50,8 +52,8 @@ exports.createPages = ({ actions, graphql }) => {
     let tags = []
     // Iterate through each post, putting all found tags into `tags`
     posts.forEach(edge => {
-      if (_.get(edge, `node.frontmatter.tags`)) {
-        tags = tags.concat(edge.node.frontmatter.tags)
+      if (edge.node.frontmatter.templateKey === 'blog-post') {
+        tags = tags.concat(edge.node.fields.canonicalTags || [])
       }
     })
     // Eliminate duplicate tags
@@ -59,7 +61,7 @@ exports.createPages = ({ actions, graphql }) => {
 
     // Make tag pages
     tags.forEach(tag => {
-      const tagPath = `/tags/${_.kebabCase(tag)}/`
+      const tagPath = `/tags/${tag}/`
 
       createPage({
         path: tagPath,
@@ -77,6 +79,7 @@ exports.onCreateNode = ({ node, actions, getNode }) => {
   fmImagesToRelative(node) // convert image paths for gatsby images
 
   if (node.internal.type === `MarkdownRemark`) {
+    createNodeField({ node, name: 'canonicalTags', value: normalizeTags(node.frontmatter && node.frontmatter.tags) })
     // The CMS can mix individual URLs and groups from its multi-image picker.
     const gallery = node.frontmatter && node.frontmatter.galleryImages
     if (Array.isArray(gallery)) {

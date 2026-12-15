@@ -3,16 +3,18 @@ import Helmet from 'react-helmet'
 import { Link, graphql } from 'gatsby'
 import Layout from '../components/Layout'
 import { BlogRoll } from '../components/BlogRoll'
+import { tagLabel } from '../utils/tags'
 
 export default function TagRoute({ data, pageContext }) {
   const { tag } = pageContext
+  const label = tagLabel(tag)
   const posts = data.allMarkdownRemark.edges
   const totalCount = posts.filter(({ node }) => node.frontmatter.postvisible).length
 
   return (
     <Layout>
       <section className="section tag-results">
-        <Helmet title={tag + ' | ' + data.site.siteMetadata.title} />
+        <Helmet title={label + ' | ' + data.site.siteMetadata.title} />
         <div className="container content">
           <div className="columns">
             <div className="column is-10 is-offset-1">
@@ -21,7 +23,7 @@ export default function TagRoute({ data, pageContext }) {
                 <Link to="/tags/">Browse all tags</Link>
               </div>
               <header className="tag-heading">
-                <h1 className="title">{tag}</h1>
+                <h1 className="title">{label}</h1>
                 <p>{totalCount} {totalCount === 1 ? 'story' : 'stories'}</p>
               </header>
               {totalCount > 0 ? <BlogRoll data={data} /> : (
@@ -43,7 +45,7 @@ export const tagPageQuery = graphql`
     allMarkdownRemark(
       limit: 1000
       sort: { fields: [frontmatter___date], order: DESC }
-      filter: { frontmatter: { tags: { in: [$tag] }, templateKey: { eq: "blog-post" } } }
+      filter: { fields: { canonicalTags: { in: [$tag] } }, frontmatter: { templateKey: { eq: "blog-post" }, postvisible: { eq: true } } }
     ) {
       edges {
         node {

@@ -1,5 +1,5 @@
 import React from 'react'
-import { kebabCase } from 'lodash'
+import { tagLabel } from '../../utils/tags'
 import Helmet from 'react-helmet'
 import { Link, graphql } from 'gatsby'
 import Layout from '../../components/Layout'
@@ -28,8 +28,8 @@ const TagsPage = ({
             <ul className="taglist tag-chips">
               {group.map(tag => (
                 <li key={tag.fieldValue}>
-                  <Link to={`/tags/${kebabCase(tag.fieldValue)}/`}>
-                    {tag.fieldValue} <span className="tag-count">{tag.totalCount}</span>
+                  <Link to={`/tags/${tag.fieldValue}/`}>
+                    {tagLabel(tag.fieldValue)} <span className="tag-count">{tag.totalCount}</span>
                   </Link>
                 </li>
               ))}
@@ -51,7 +51,7 @@ export const tagPageQuery = graphql`
       }
     }
     allMarkdownRemark(limit: 1000, filter: { frontmatter: { templateKey: { eq: "blog-post" }, postvisible: { eq: true } } }) {
-      group(field: frontmatter___tags) {
+      group(field: fields___canonicalTags) {
         fieldValue
         totalCount
       }
