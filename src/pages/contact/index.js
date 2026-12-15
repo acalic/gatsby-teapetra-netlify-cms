@@ -26,7 +26,7 @@ export default class Index extends React.Component {
             <div className="columns">
               <div className="content column is-10 contact-form-column">
                 <h1 className="title">Contact</h1>
-                <p className="contact-form-note">Fields marked with * are required.</p>
+                <p className="contact-form-note">Fields marked with <span className="required-mark" aria-hidden="true">*</span> are required.</p>
                 <form method="post" onSubmit={this.handleSubmit}>
                   <noscript>
                     <p role="status">This archived demo does not accept messages.</p>
@@ -34,7 +34,7 @@ export default class Index extends React.Component {
                   <fieldset className="contact-form-grid" disabled={!this.state.ready}>
                     <div className="field">
                     <label className="label" htmlFor={'name_surname'}>
-                      NAME(S) & SURNAME(S) *
+                      NAME(S) & SURNAME(S) <span className="required-mark" aria-hidden="true">*</span>
                     </label>
                     <div className="control">
                       <input
@@ -49,7 +49,7 @@ export default class Index extends React.Component {
                   </div>
                   <div className="field">
                     <label className="label" htmlFor={'email'}>
-                      E-MAIL *
+                      E-MAIL <span className="required-mark" aria-hidden="true">*</span>
                     </label>
                     <div className="control">
                       <input
@@ -64,7 +64,7 @@ export default class Index extends React.Component {
                   </div>
                   <div className="field">
                     <label className="label" htmlFor={'phone'}>
-                      PHONE NUMBER <span className="optional-label">(optional)</span>
+                      PHONE NUMBER
                     </label>
                     <div className="control">
                       <input
@@ -78,7 +78,7 @@ export default class Index extends React.Component {
                   </div>
                   <div className="field">
                     <label className="label" htmlFor={'date'}>
-                      DESIRED DATE <span className="optional-label">(optional)</span>
+                      DESIRED DATE
                     </label>
                     <div className="control">
                       <input
@@ -92,7 +92,7 @@ export default class Index extends React.Component {
                   </div>
                   <div className="field">
                     <label className="label" htmlFor={'location'}>
-                      DESIRED LOCATION <span className="optional-label">(optional)</span>
+                      DESIRED LOCATION
                     </label>
                     <div className="control">
                       <input
@@ -105,7 +105,7 @@ export default class Index extends React.Component {
                     </div>
                   </div>
                   <div className="field">
-                    <div className="label" id="services-label">SERVICES <span className="optional-label">(optional)</span></div>
+                    <div className="label" id="services-label">SERVICES</div>
                     <div className="control radio-group" role="group" aria-labelledby="services-label">
                       <label className="radio">
                         <input type={'radio'} id={'services-1'} name={'services'} value={'music'} aria-label="Music"/>
@@ -119,7 +119,7 @@ export default class Index extends React.Component {
                   </div>
                   <div className="field">
                     <label className="label" htmlFor={'find'}>
-                      HOW DID YOU FIND ME <span className="optional-label">(optional)</span>
+                      HOW DID YOU FIND ME
                     </label>
                     <div className="control">
                       <input
@@ -134,7 +134,7 @@ export default class Index extends React.Component {
                   </div>
                   <div className="field">
                     <label className="label" htmlFor={'social'}>
-                      YOUR INSTAGRAM OR FACEBOOK <span className="optional-label">(optional)</span>
+                      YOUR INSTAGRAM OR FACEBOOK
                     </label>
                     <div className="control">
                       <input
@@ -142,13 +142,13 @@ export default class Index extends React.Component {
                         type={'text'}
                         name={'social'}
                         id={'social'}
-                        placeholder={'Social profile (optional)'}
+                        placeholder={'Social profile'}
                         aria-label="Your Instagram or Facebook"
                       />
                     </div>
                   </div>
                   <div className="field contact-full-width">
-                    <div className="label" id="style-label">YOUR DREAM STYLE <span className="optional-label">(optional)</span></div>
+                    <div className="label" id="style-label">YOUR DREAM STYLE</div>
                     <div className="control radio-group dream-style" role="group" aria-labelledby="style-label">
                       <label className="radio">
                         <input type={'radio'} id={'style-1'} name={'style'} value={'boho'} aria-label="Boho"/>
@@ -172,7 +172,7 @@ export default class Index extends React.Component {
 
                   <div className="field contact-full-width">
                     <label className="label" htmlFor={'message'}>
-                      MESSAGE *
+                      MESSAGE <span className="required-mark" aria-hidden="true">*</span>
                     </label>
                     <div className="control">
                       <textarea
