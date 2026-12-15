@@ -57,28 +57,21 @@
 
 @media screen and (min-width: 1024px) {
     .navbar.is-home {
-        overflow-x: clip;
+        .container {
+            width: 100%;
+            max-width: none;
+            padding: 8px 3vw;
+            flex-direction: row !important;
+            justify-content: space-between;
+        }
+
+        .navbar-brand .logo {
+            width: 115px;
+            margin: 0;
+        }
 
         .navbar-menu {
-            position: relative;
-            isolation: isolate;
-
-            &::before {
-                content: "";
-                position: absolute;
-                top: 0;
-                bottom: 0;
-                left: 50%;
-                width: 100vw;
-                transform: translateX(-50%);
-                z-index: -1;
-                pointer-events: none;
-                background: rgba(0, 0, 0, .28);
-                border-top: 1px solid rgba(208, 178, 98, .24);
-                border-bottom: 1px solid rgba(208, 178, 98, .24);
-                -webkit-backdrop-filter: blur(4px);
-                backdrop-filter: blur(4px);
-            }
+            flex-grow: 0;
 
             .navbar-start > .navbar-item {
                 color: #fff;
