@@ -64,3 +64,53 @@
         }
     }
 }
+
+/* Mobile arrows: smaller glyphs, generous hit area, no large bitmap icons. */
+@media screen and (max-width: 1023px) {
+    .header-carousel .image-gallery {
+        .image-gallery-left-nav,
+        .image-gallery-right-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            opacity: .8;
+            color: #fff;
+            background: rgba(0, 0, 0, .22);
+            border: 0;
+            border-radius: 50%;
+            text-shadow: none;
+
+            &:hover, &:focus-visible {
+                opacity: 1;
+                background: rgba(0, 0, 0, .45);
+            }
+
+            &:focus-visible {
+                outline: 2px solid #eed189;
+                outline-offset: 2px;
+            }
+
+            &::before {
+                content: "";
+                display: block;
+                width: 12px;
+                height: 12px;
+                box-sizing: border-box;
+                border-top: 2px solid currentColor;
+                border-right: 2px solid currentColor;
+            }
+        }
+
+        .image-gallery-left-nav {
+            left: 8px;
+            &::before { transform: translateX(2px) rotate(-135deg); }
+        }
+        .image-gallery-right-nav {
+            right: 8px;
+            &::before { transform: translateX(-2px) rotate(45deg); }
+        }
+    }
+}

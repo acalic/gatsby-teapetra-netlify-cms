@@ -798,11 +798,19 @@ button.button.is-link
     background: transparent !important
     color: $body-color
 
-    span
-      width: 20px
-      height: 1.5px
-      left: calc(50% - 10px)
-      background-color: currentColor
+    display: flex
+    align-items: center
+    justify-content: center
+
+    .mobile-menu-icon
+      display: block
+      flex: 0 0 24px
+      width: 24px
+      height: 24px
+      stroke: currentColor
+      stroke-width: 1.6
+      stroke-linecap: round
+      stroke-linejoin: round
 
     &:hover,
     &:active,
@@ -1806,3 +1814,28 @@ button.button.is-link
 
 #main-content:focus
   outline: none
+
+// Keep the compact mobile header in normal flow and visible while scrolling.
+@media screen and (max-width: 1023px)
+  .navbar,
+  .navbar.is-home
+    position: sticky !important
+    top: 0
+    z-index: 35
+    background: #fff !important
+    box-shadow: 0 1px 0 rgba($primary,.12)
+
+  .navbar .navbar-brand
+    min-height: 68px
+
+  .navbar .navbar-menu.is-active
+    max-height: calc(100vh - 80px)
+    max-height: calc(100dvh - 80px)
+    overflow-y: auto
+    overscroll-behavior-y: contain
+
+  html
+    scroll-padding-top: 85px
+
+  #main-content
+    scroll-margin-top: 75px

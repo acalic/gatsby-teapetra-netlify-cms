@@ -123,9 +123,11 @@ const Navbar = class extends React.Component {
               aria-expanded={this.state.active}
               onClick={() => this.toggleHamburger()}
             >
-              <span />
-              <span />
-              <span />
+              <svg className="mobile-menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                {this.state.active
+                  ? <path d="M5 5l14 14M19 5L5 19" />
+                  : <path d="M3 6h18M3 12h18M3 18h18" />}
+              </svg>
             </button>
           </div>
           <div
