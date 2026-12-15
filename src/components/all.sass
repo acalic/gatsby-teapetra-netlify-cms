@@ -44,16 +44,31 @@ button.is-link
   background: $primary !important
 
 .btn-scrolltop
-  border-radius: 4px
-  width: 40px
-  height: 40px
+  position: fixed
+  right: 1.25rem
+  bottom: 1.25rem
+  z-index: 20
+  width: 44px
+  height: 44px
   display: flex
+  align-items: center
   justify-content: center
-  opacity: 0.7 !important
+  padding: 0
+  border: 1px solid $primary
+  border-radius: 50%
+  background: #fff
+  color: $primary
+  cursor: pointer
+  box-shadow: 0 2px 8px rgba(0,0,0,.08)
+  transition: background .2s ease, color .2s ease
+
+  &:hover,
+  &:active
+    background: $primary
+    color: #fff
 
   svg
-    width: 20px
-    fill: rgba(255, 255, 255, 0.85)
+    flex: none
 
 .separator
   display: block
@@ -997,3 +1012,54 @@ button.button.is-link
 
   .repertoire-content h2
     margin-top: 1rem
+
+// Homepage editorial section: preserve the existing photography and copy.
+.home-editorial
+  .landing-headline
+    font-size: 2.4rem
+    line-height: 1.3
+    margin: 0 auto 2rem
+
+  .home-header-paragraph
+    max-width: 720px
+    margin: 0 auto
+    text-align: center
+
+    .subtitle
+      line-height: 1.7
+
+  .home-explore
+    display: flex
+    justify-content: center
+    flex-wrap: wrap
+    gap: .75rem
+    margin-top: 1.75rem
+
+  .home-stories
+    margin-top: 3.5rem
+
+    h2
+      text-align: center
+      margin-bottom: 1.5rem
+
+    .blog .image-wrap .overlay
+      opacity: 1
+      top: auto
+      height: auto
+      padding: .65rem
+      background: rgba(0,0,0,.72)
+      transition: background .2s ease
+
+    .blog .image-wrap:hover .overlay
+      background: rgba(0,0,0,.88)
+
+@media screen and (max-width: 767px)
+  .home-editorial
+    padding-top: 2rem
+
+    .landing-headline
+      font-size: 2rem
+
+  .btn-scrolltop
+    right: .85rem
+    bottom: .85rem

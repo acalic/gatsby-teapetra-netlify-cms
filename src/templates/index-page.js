@@ -127,7 +127,7 @@ export const IndexPageTemplate = ({
         useBrowserFullscreen={false}
       />
     </div>
-    <section className="section section--gradient">
+    <section className="section section--gradient home-editorial">
       <div className="container">
         <div className="columns">
           <div className="column is-10 is-offset-1">
@@ -142,6 +142,10 @@ export const IndexPageTemplate = ({
                 <div className="home-header-paragraph">
                   <h1 className="title">{title}</h1>
                   <p className="subtitle">{description}</p>
+                  <div className="home-explore">
+                    <AniLink fade to="/portfolio/" className="btn">EXPLORE PORTFOLIO</AniLink>
+                    <AniLink fade to="/musica/biography/" className="btn">EXPLORE MUSICA</AniLink>
+                  </div>
                 </div>
 
               {/* <div className="columns">
@@ -161,18 +165,18 @@ export const IndexPageTemplate = ({
                 </div>
               </div> */}
 
-                <div className="is-12 has-margin-top-3">
-                  <h3 className="has-text-weight-semibold">
+                <div className="is-12 has-margin-top-3 home-stories">
+                  <h2 className="has-text-weight-semibold">
                     Latest stories
-                  </h3>
-                  <BlogRoll />
+                  </h2>
+                  <BlogRoll limit={3} />
                   <div className="is-12 has-text-centered">
                     <AniLink 
                       fade 
                       to={"/blog"}
                       className="btn"
                     >
-                      READ MORE
+                      VIEW ALL STORIES
                     </AniLink>
                   </div>
                 </div>

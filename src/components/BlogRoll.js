@@ -6,7 +6,7 @@ import AniLink from "gatsby-plugin-transition-link/AniLink";
 
 class BlogRoll extends React.Component {
   render() {
-    const { data } = this.props
+    const { data, limit } = this.props
     const { edges: posts } = data.allMarkdownRemark
 
     //console.log("edges:"+JSON.stringify(posts[0].node.frontmatter));
@@ -14,7 +14,7 @@ class BlogRoll extends React.Component {
     return (
       <div className="blog columns is-multiline">
         {posts &&
-          posts.filter(({ node }) => node.frontmatter.postvisible).map(({ node: post }) => (
+          posts.filter(({ node }) => node.frontmatter.postvisible).slice(0, limit).map(({ node: post }) => (
             <article
               className="is-parent column is-4"
               key={post.id}
@@ -42,6 +42,7 @@ class BlogRoll extends React.Component {
 }
 
 BlogRoll.propTypes = {
+  limit: PropTypes.number,
   data: PropTypes.shape({
     allMarkdownRemark: PropTypes.shape({
       edges: PropTypes.array,
@@ -49,7 +50,7 @@ BlogRoll.propTypes = {
   }),
 }
 
-export default () => (
+export default props => (
   <StaticQuery
     query={graphql`
       query BlogRollQuery {
@@ -76,6 +77,6 @@ export default () => (
         }
       }
     `}
-    render={(data, count) => <BlogRoll data={data} count={count} />}
+    render={(data, count) => <BlogRoll {...props} data={data} count={count} />}
   />
 )

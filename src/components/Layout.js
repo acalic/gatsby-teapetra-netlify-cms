@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Helmet from 'react-helmet'
 import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
@@ -9,7 +9,28 @@ import appleTouchIcon from "../img/apple-touch-icon.png"
 import favicon16 from "../img/favicon-16x16.png"
 import favicon32 from "../img/favicon-32x32.png"
 
-import { TinyButton as ScrollUpButton } from "react-scroll-up-button"; //Add this line Here
+const ScrollUpButton = () => {
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY > 400)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
+
+  if (!visible) return null
+  return (
+    <button type="button" className="btn-scrolltop" aria-label="Back to top"
+      title="Back to top" onClick={() => {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+      }}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </button>
+  )
+}
 
 const TemplateWrapper = ({ children, isHome }) => {
   const { title, description } = useSiteMetadata()
@@ -57,7 +78,7 @@ const TemplateWrapper = ({ children, isHome }) => {
       <Navbar isHome={isHome}/>
       <main id="main-content">{children}</main>
       <Footer />
-      <ScrollUpButton ContainerClassName="btn-scrolltop"/>
+      <ScrollUpButton />
     </div>
   )
 }
