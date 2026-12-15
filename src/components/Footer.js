@@ -23,24 +23,24 @@ const Footer = class extends React.Component {
               croatian/ worldwide/ artist at all
             </div>
             <div className="column social-icons">
-              <a title="instagram" href="https://instagram.com/teapetrart">
+              <span className="social-icon" title="Instagram — inactive in this demo">
                 <img
                   src={instagram}
                   alt="Instagram"
                 />
-              </a>
-              <a title="facebook" href="https://www.facebook.com/odette.kokeshi">
+              </span>
+              <span className="social-icon" title="Facebook — inactive in this demo">
                 <img
                   src={facebook}
                   alt="Facebook"
                 />
-              </a>
-              <a title="linkedin" href="https://www.linkedin.com/in/tea-petra-debak-8919a0106">
+              </span>
+              <span className="social-icon" title="Linkedin — inactive in this demo">
                 <img
                   src={linkedin}
                   alt="Linkedin"
                 />
-              </a>
+              </span>
               {/*<span title="scrolltop" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>
                 <img
                   src={scrolltop}
