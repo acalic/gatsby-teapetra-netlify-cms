@@ -6,7 +6,7 @@ import Layout from '../components/Layout'
 import Content, { HTMLContent } from '../components/Content'
 //import PreviewCompatibleImage from '../components/PreviewCompatibleImage'
 
-export const MusicaPageTemplate = ({ title, content, contentComponent }) => {
+export const MusicaPageTemplate = ({ title, content, contentComponent, isRepertoire = false }) => {
   const PageContent = contentComponent || Content
 
   return (
@@ -20,7 +20,7 @@ export const MusicaPageTemplate = ({ title, content, contentComponent }) => {
               </h1>
               <div className="page-musica-content">
 
-                  <PageContent className="content article-media" content={content} />
+                  <PageContent className={"content article-media" + (isRepertoire || /^repertoar$/i.test(title || "") ? " repertoire-content" : "")} content={content} />
 
               </div>
             </div>
@@ -35,6 +35,7 @@ MusicaPageTemplate.propTypes = {
   title: PropTypes.string,
   content: PropTypes.string,
   contentComponent: PropTypes.func,
+  isRepertoire: PropTypes.bool,
 }
 
 const MusicaPage = ({ data }) => {
@@ -49,6 +50,7 @@ const MusicaPage = ({ data }) => {
       <MusicaPageTemplate
         contentComponent={HTMLContent}
         title={post.frontmatter.title}
+        isRepertoire={/^\/musica\/prices\/?$/.test(post.fields.slug)}
         content={post.html}
       />
     </Layout>
@@ -65,6 +67,7 @@ export const musicaPageQuery = graphql`
   query MusicaPage($id: String!) {
     markdownRemark(id: { eq: $id }) {
       html
+      fields { slug }
       frontmatter {
         title
       }

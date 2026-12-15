@@ -158,7 +158,7 @@ const Navbar = class extends React.Component {
                     </li>
                     <li>
                       <AniLink fade duration={0.4} to="/musica/prices" activeClassName="active" partiallyActive={true} className="dropdown-item">
-                        Prices
+                        Repertoire
                       </AniLink>
                     </li>
                   </ul>

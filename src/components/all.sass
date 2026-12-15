@@ -701,9 +701,16 @@ button.button.is-link
     background: $bronze-dark !important
     color: $primary-invert !important
 
-.page-contact .control input:not([type="radio"]):focus,
+.page-contact .control input:not([type="radio"]):focus
+  outline: none !important
+  border-color: transparent
+  border-bottom-color: $primary
+  box-shadow: 0 1px 0 $primary
+
 .page-contact .textarea:focus
-  border-color: $primary
+  outline: none !important
+  border-color: #dbdbdb
+  border-bottom-color: $primary
   box-shadow: 0 1px 0 $primary
 
 [type="radio"]:focus + span:before
@@ -947,3 +954,48 @@ button.button.is-link
 
   &:focus
     transform: translateY(0)
+
+// Repertoire is still ordinary CMS Markdown: its opening portrait sits beside the song lists.
+.repertoire-content
+  h2
+    color: $primary
+    font-size: 1.2rem !important
+    margin: 0 0 .75rem
+    padding-bottom: .5rem
+    border-bottom: 1px solid rgba($primary, .35)
+
+  ul
+    margin: 0 0 2rem 1.15rem
+
+    li
+      margin: .4rem 0
+      line-height: 1.6
+
+@media screen and (min-width: 769px)
+  .repertoire-content
+    display: grid
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr)
+    column-gap: 3rem
+    align-items: start
+    align-content: start
+    grid-auto-rows: min-content
+
+    > :first-child
+      grid-column: 1
+      grid-row: 1 / span 4
+      margin: 0
+
+      img
+        max-height: 65vh
+        width: auto
+        margin: 0 auto
+
+    > :not(:first-child)
+      grid-column: 2
+
+@media screen and (max-width: 768px)
+  .repertoire-content > :first-child
+    margin-bottom: 2rem
+
+  .repertoire-content h2
+    margin-top: 1rem
