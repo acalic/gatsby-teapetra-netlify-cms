@@ -1389,10 +1389,17 @@ button.button.is-link
     width: 100%
     max-width: 860px
 
-  .contact-form-note
-    color: #666
-    font-size: .9rem
-    margin-bottom: 2rem
+  .contact-form-header
+    margin-bottom: 2.25rem
+
+    h1.title
+      margin: 0 0 .4rem
+
+    .contact-form-note
+      color: #666
+      font-size: .9rem
+      line-height: 1.5
+      margin: 0
 
   .contact-form-grid
     display: grid
@@ -1668,3 +1675,102 @@ button.button.is-link
 .page-contact .required-mark
   color: #a64b46
   font-weight: 600
+
+// Editorial layouts for these two CMS articles only.
+.blog-article.wedding-story,
+.blog-article.eco-story
+  .blog-article-inner
+    max-width: 960px
+
+  .blog-article-header
+    max-width: 780px
+
+.blog-article.wedding-story
+  .wedding-testimonial
+    border-left: 2px solid $primary
+    padding: .8rem 1rem
+    background: #faf9f6
+    font-style: italic
+    margin: 0
+
+  .blog-article-body
+    > h2
+      color: $bronze-dark
+
+    > ul
+      margin: 0 0 1rem
+      padding: 0
+      list-style: none
+
+      li
+        padding: .65rem 0
+        margin: 0
+        border-bottom: 1px solid rgba($primary,.16)
+
+      strong
+        display: block
+        color: $bronze-dark
+        font-size: .78rem
+        letter-spacing: .04em
+
+    > p:last-child img
+      max-height: 65vh
+      width: auto
+      margin: 0 auto
+
+.blog-article.eco-story .blog-article-body
+  display: flow-root
+
+  > p:nth-child(2) img
+    margin: 0 auto
+    max-height: 65vh
+
+  > h2
+    clear: both
+    padding: .85rem 0 .85rem 1rem
+    border-left: 2px solid $primary
+    color: $bronze-dark
+    font-weight: 400 !important
+
+@media screen and (min-width: 769px)
+  .blog-article.wedding-story .blog-article-body
+    display: grid
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
+    column-gap: 2.5rem
+    align-items: start
+
+    > *
+      grid-column: 1 / -1
+
+    > p:not(:last-child)
+      max-width: 780px
+
+    > h2 + ul
+      grid-column: 1
+
+    > ul + p:last-child
+      grid-column: 2
+      margin: 0
+
+  .blog-article.eco-story .blog-article-body
+    > p:nth-child(2)
+      float: right
+      width: 36%
+      margin: .25rem 0 1.25rem 2rem
+
+      img
+        width: 100%
+        height: auto
+
+    > h2
+      margin-top: 2rem
+
+@media screen and (max-width: 768px)
+  .blog-article.eco-story .blog-article-body > p:nth-child(2)
+    margin: 1.25rem auto
+
+  .blog-article.wedding-story .blog-article-body > ul + p:last-child
+    margin-top: 1.5rem
+
+  .page-contact .contact-form-header
+    margin-bottom: 1.75rem

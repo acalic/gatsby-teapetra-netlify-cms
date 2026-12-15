@@ -25,8 +25,10 @@ export default class Index extends React.Component {
           <div className="container">
             <div className="columns">
               <div className="content column is-10 contact-form-column">
-                <h1 className="title">Contact</h1>
-                <p className="contact-form-note">Fields marked with <span className="required-mark" aria-hidden="true">*</span> are required.</p>
+                <header className="contact-form-header">
+                  <h1 className="title">Contact</h1>
+                  <p className="contact-form-note">Fields marked with <span className="required-mark" aria-hidden="true">*</span> are required.</p>
+                </header>
                 <form method="post" onSubmit={this.handleSubmit}>
                   <noscript>
                     <p role="status">This archived demo does not accept messages.</p>
