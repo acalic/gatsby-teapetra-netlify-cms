@@ -806,3 +806,27 @@ button.button.is-link
     &:focus-visible
       outline: 2px solid $primary !important
       outline-offset: 2px
+
+// Editorial CMS content only: keep large photographs within a readable frame.
+// Preserve natural proportions and leave the homepage and portfolio galleries alone.
+.article-media
+  img:not(.gatsby-resp-image-image)
+    display: block
+    width: auto
+    height: auto
+    max-width: 100%
+    max-height: 65vh
+    object-fit: contain
+    margin: 0 auto
+
+  img:not(.gatsby-resp-image-image),
+  .gatsby-resp-image-wrapper
+    max-width: 720px !important
+    max-width: min(100%, 720px) !important
+
+  .gatsby-resp-image-wrapper
+    margin-left: auto
+    margin-right: auto
+
+  img[src=""]
+    display: none

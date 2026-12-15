@@ -21,7 +21,7 @@ export const MusicaPageTemplate = ({ title, content, contentComponent }) => {
               </h1>
               <div className="page-musica-content">
                 <ScrollAnimation animateIn="slideInUp">
-                  <PageContent className="content" content={content} />
+                  <PageContent className="content article-media" content={content} />
                 </ScrollAnimation>
               </div>
             </div>
