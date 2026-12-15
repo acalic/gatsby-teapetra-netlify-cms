@@ -15,7 +15,7 @@ class PortfolioRoll extends React.Component {
       <div className="editorial-card-grid">
         {posts &&
           posts.map(({ node: post }) => (
-            <EditorialCard key={post.id} post={post} />
+            <EditorialCard key={post.id} post={post} showTitle={false} />
           ))}
       </div>
     )

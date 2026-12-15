@@ -4,9 +4,9 @@ import { Link } from 'gatsby'
 import PreviewCompatibleImage from './PreviewCompatibleImage'
 
 // Shared photography-first card: keep original framing and put the title below.
-const EditorialCard = ({ post }) => (
+const EditorialCard = ({ post, showTitle = true }) => (
   <article className="editorial-card">
-    <Link to={post.fields.slug} className="editorial-card-link">
+    <Link to={post.fields.slug} className="editorial-card-link" aria-label={showTitle ? undefined : post.frontmatter.title}>
       <div className="editorial-card-media">
         <PreviewCompatibleImage
           imageInfo={{
@@ -16,12 +16,13 @@ const EditorialCard = ({ post }) => (
           }}
         />
       </div>
-      <h3 className="editorial-card-title">{post.frontmatter.title}</h3>
+      {showTitle && <h3 className="editorial-card-title">{post.frontmatter.title}</h3>}
     </Link>
   </article>
 )
 
 EditorialCard.propTypes = {
+  showTitle: PropTypes.bool,
   post: PropTypes.shape({
     fields: PropTypes.shape({ slug: PropTypes.string.isRequired }).isRequired,
     frontmatter: PropTypes.shape({

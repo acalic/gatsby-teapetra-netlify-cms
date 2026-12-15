@@ -36,7 +36,7 @@ export const PortfolioGallery = ({ data, props }) => {
     <div className="editorial-card-grid">
       {reduced &&
         reduced.map(({ node: post }) => (
-          <EditorialCard key={post.id} post={post} />
+          <EditorialCard key={post.id} post={post} showTitle={false} />
         ))}
     </div>
   )
