@@ -25,7 +25,7 @@ Tko stoji iza ovih misli? **Josip Sušić.** Sretneš li ga u društvu dobiti ć
 
 [**LIBAR** — YouTube](https://www.youtube.com/watch?v=g3alm_8u3Pw)
 
-![Musician with a guitar by the sea](https://res.cloudinary.com/teapetradotcom/image/upload/v1597688894/10428582_10206997818770328_1657504192925804864_n_jaxqjs.jpg)
+[![Musician with a guitar by the sea](https://res.cloudinary.com/teapetradotcom/image/upload/e_trim:10/c_limit,w_1200,q_auto:good,f_auto/v1597688894/10428582_10206997818770328_1657504192925804864_n_jaxqjs.jpg)](https://res.cloudinary.com/teapetradotcom/image/upload/v1597688894/10428582_10206997818770328_1657504192925804864_n_jaxqjs.jpg)
 
 [**ONA VOLI LJUBAV** — YouTube](https://www.youtube.com/watch?v=AwooK_TLEcA)
 
