@@ -25,29 +25,41 @@ const Navbar = class extends React.Component {
     super(props)
     this.state = {
       active: false,
-      navBarActiveClass: '',
+      openDropdown: null,
     }
   }
 
-  toggleHamburger = () => {
-    // toggle the active boolean in the state
-    this.setState(
-      {
-        active: !this.state.active,
-      },
-      // after state has been updated,
-      () => {
-        // set the class in state for the navbar accordingly
-        this.state.active
-          ? this.setState({
-              navBarActiveClass: 'is-active',
-            })
-          : this.setState({
-              navBarActiveClass: '',
-            })
-      }
-    )
+  toggleHamburger = () => this.setState(state => ({
+    active: !state.active,
+    openDropdown: null,
+  }))
+
+  toggleDropdown = name => this.setState(state => ({
+    openDropdown: state.openDropdown === name ? null : name,
+  }))
+
+  hoverDropdown = name => {
+    if (typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px) and (hover: hover)').matches) {
+      this.setState({ openDropdown: name })
+    }
   }
+
+  dropdownProps = name => ({
+    className: 'navbar-item dropdown' + (this.state.openDropdown === name ? ' is-active' : ''),
+    onMouseEnter: () => this.hoverDropdown(name),
+    onMouseLeave: event => {
+      if (!event.currentTarget.contains(document.activeElement)) this.hoverDropdown(null)
+    },
+    onBlur: event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) this.setState({ openDropdown: null })
+    },
+    onKeyDown: event => {
+      if (event.key === 'Escape') {
+        event.currentTarget.querySelector('button').focus()
+        this.setState({ openDropdown: null })
+      }
+    },
+  })
 
   render() {
     const categories = this.props.portfolioCategories
@@ -64,7 +76,7 @@ const Navbar = class extends React.Component {
             </Link>
             {/* Hamburger menu */}
             <button
-              className={`navbar-burger burger ${this.state.navBarActiveClass}`}
+              className={`navbar-burger burger ${this.state.active ? 'is-active' : ''}`}
               type="button"
               aria-label="Toggle navigation"
               aria-controls="navMenu"
@@ -78,7 +90,7 @@ const Navbar = class extends React.Component {
           </div>
           <div
             id="navMenu"
-            className={`navbar-menu ${this.state.navBarActiveClass}`}
+            className={`navbar-menu ${this.state.active ? 'is-active' : ''}`}
           >
             <div 
               className={"navbar-start has-text-centered "}
@@ -95,9 +107,9 @@ const Navbar = class extends React.Component {
               </AniLink> */}
               
               {categories.length > 0 && (
-                <div className="navbar-item dropdown">
+                <div {...this.dropdownProps('portfolio')}>
                   <div className="dropdown-trigger">
-                    <button type="button" aria-controls="portfolio-menu">
+                    <button type="button" aria-controls="portfolio-menu" aria-expanded={this.state.openDropdown === 'portfolio'} onClick={() => this.toggleDropdown('portfolio')}>
                       <Location>
                         {({ location }) => (
                           <span className={location.pathname.split('/')[1] === 'portfolio' ? 'active' : ''}>
@@ -121,9 +133,9 @@ const Navbar = class extends React.Component {
                 </div>
               )}
 
-              <div className="navbar-item dropdown">
+              <div {...this.dropdownProps('musica')}>
                 <div className="dropdown-trigger">
-                  <button type="button" aria-controls="musica-menu">
+                  <button type="button" aria-controls="musica-menu" aria-expanded={this.state.openDropdown === 'musica'} onClick={() => this.toggleDropdown('musica')}>
                     <Location>
                       {({ location }) => {
                         let urlSegments = location.pathname.split("/");

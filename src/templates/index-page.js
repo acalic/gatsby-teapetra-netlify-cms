@@ -11,7 +11,6 @@ import BlogRoll from '../components/BlogRoll'
 import ImageGallery from 'react-image-gallery';
 import './index-page.scss';
 
-import ScrollAnimation from 'react-animate-on-scroll';
 
 const cloudinaryUpload = 'https://res.cloudinary.com/teapetradotcom/image/upload/'
 const heroWidths = [480, 640, 768, 1024, 1280, 1600, 1920, 2560]
@@ -134,20 +133,16 @@ export const IndexPageTemplate = ({
           <div className="column is-10 is-offset-1">
             <div className="content">
 
-              <ScrollAnimation animateIn="slideInUp">
                 <div className="landing-headline">
                   Sweetheart, <br/>
                   Let's pour <br/>
                   tangible MAGIC <br/>
                 </div>
-              </ScrollAnimation >
 
-              <ScrollAnimation animateIn="slideInUp">
                 <div className="home-header-paragraph">
                   <h1 className="title">{title}</h1>
                   <p className="subtitle">{description}</p>
                 </div>
-              </ScrollAnimation >
 
               {/* <div className="columns">
                 <div className="column is-12">
@@ -166,7 +161,6 @@ export const IndexPageTemplate = ({
                 </div>
               </div> */}
 
-              <ScrollAnimation animateIn="fadeIn">
                 <div className="is-12 has-margin-top-3">
                   <h3 className="has-text-weight-semibold">
                     Latest stories
@@ -182,7 +176,6 @@ export const IndexPageTemplate = ({
                     </AniLink>
                   </div>
                 </div>
-              </ScrollAnimation >
 
             </div>
           </div>

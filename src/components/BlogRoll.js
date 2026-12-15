@@ -14,9 +14,9 @@ class BlogRoll extends React.Component {
     return (
       <div className="blog columns is-multiline">
         {posts &&
-          posts.map(({ node: post }) => (
+          posts.filter(({ node }) => node.frontmatter.postvisible).map(({ node: post }) => (
             <article
-              className={"is-parent column is-4 " + (post.frontmatter.postvisible ? '' : 'hidden')}
+              className="is-parent column is-4"
               key={post.id}
             >
               <AniLink 
@@ -28,7 +28,7 @@ class BlogRoll extends React.Component {
                   imageInfo={{
                     image: post.frontmatter.featuredimage,
                     alt: `featured image thumbnail for post ${
-                      post.title
+                      post.frontmatter.title
                     }`,
                   }}
                 />

@@ -53,8 +53,9 @@ const TemplateWrapper = ({ children, isHome }) => {
         <meta property="og:url" content="/" />
         <meta property="og:image" content="/img/og-image.jpg" />
       </Helmet>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar isHome={isHome}/>
-      <div>{children}</div>
+      <main id="main-content">{children}</main>
       <Footer />
       <ScrollUpButton ContainerClassName="btn-scrolltop"/>
     </div>

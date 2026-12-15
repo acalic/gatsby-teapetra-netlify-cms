@@ -5,7 +5,6 @@ import Layout from '../components/Layout'
 //import Header from '../components/Header'
 import Content, { HTMLContent } from '../components/Content'
 //import PreviewCompatibleImage from '../components/PreviewCompatibleImage'
-import ScrollAnimation from 'react-animate-on-scroll';
 
 export const MusicaPageTemplate = ({ title, content, contentComponent }) => {
   const PageContent = contentComponent || Content
@@ -20,9 +19,9 @@ export const MusicaPageTemplate = ({ title, content, contentComponent }) => {
                 {title}
               </h1>
               <div className="page-musica-content">
-                <ScrollAnimation animateIn="slideInUp">
+
                   <PageContent className="content article-media" content={content} />
-                </ScrollAnimation>
+
               </div>
             </div>
           </div>

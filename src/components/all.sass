@@ -167,10 +167,9 @@ hr.separator
       &:hover
         color: $primary
 
-  &:hover,
-  &:focus-within
+  &.is-active
     .dropdown-menu
-      height: 100%
+      height: auto
       opacity: 1
 
     .dropdown-content
@@ -822,7 +821,7 @@ button.button.is-link
   img:not(.gatsby-resp-image-image),
   .gatsby-resp-image-wrapper
     max-width: 720px !important
-    max-width: min(100%, 720px) !important
+    max-width: unquote("min(100%, 720px)") !important
 
   .gatsby-resp-image-wrapper
     margin-left: auto
@@ -830,3 +829,121 @@ button.button.is-link
 
   img[src=""]
     display: none
+
+// Final presentation polish: scoped to interior content and gallery cards.
+.content p
+  line-height: 1.65
+
+.content h1.title
+  font-size: 1.65rem !important
+  margin-bottom: 1.5rem
+
+.article-media
+  overflow-wrap: break-word
+
+  a
+    text-decoration: underline
+    text-underline-offset: 3px
+
+.portfolio-photo-grid
+  display: grid
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  gap: 12px
+  margin: 1.5rem 0
+
+.portfolio-photo-tile
+  display: flex
+  align-items: center
+  justify-content: center
+  width: 100%
+  aspect-ratio: 4 / 3
+  min-width: 0
+  padding: 0
+  border: 0
+  background: #f7f6f3
+  cursor: zoom-in
+  overflow: hidden
+
+  img
+    display: block
+    width: 100%
+    height: 100%
+    object-fit: contain !important
+    transition: opacity .2s ease
+
+  &:hover img
+    opacity: .88
+
+.blog .image-wrap
+  aspect-ratio: 3 / 2
+  overflow: hidden
+  border-radius: 5px
+
+  img
+    height: 100%
+    max-height: none
+    width: 100%
+    object-fit: cover
+
+.image-wrap:focus-within .overlay
+  opacity: .8
+
+.footer .social-icons a
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  width: 44px
+  height: 44px
+  margin: 0 .25rem
+
+  &:hover
+    opacity: .7
+
+@media screen and (max-width: 1023px)
+  .navbar .navbar-item .logo
+    position: static
+    margin: 0
+
+  .navbar .navbar-brand
+    width: 100%
+    align-items: center
+
+  .navbar .navbar-item.dropdown .dropdown-menu
+    position: relative
+    padding-top: 0
+
+  .portfolio-photo-grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+
+@media screen and (max-width: 600px)
+  .portfolio-photo-grid
+    grid-template-columns: 1fr
+
+  .blog .image-wrap .overlay
+    opacity: 1
+    top: auto
+    height: auto
+    padding: .65rem
+    background: rgba(0,0,0,.72)
+
+  .content h1.title
+    font-size: 1.4rem !important
+
+@media (prefers-reduced-motion: reduce)
+  *, *::before, *::after
+    animation-duration: .01ms !important
+    transition-duration: .01ms !important
+    scroll-behavior: auto !important
+
+.skip-link
+  position: absolute
+  left: 1rem
+  top: 1rem
+  z-index: 1000
+  transform: translateY(-200%)
+  background: #fff
+  color: $primary
+  padding: .75rem
+
+  &:focus
+    transform: translateY(0)

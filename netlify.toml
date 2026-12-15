@@ -21,3 +21,22 @@
   for = "/contact/*"
   [headers.values]
     Content-Security-Policy = "form-action 'none'"
+
+# Retire Gatsby starter demonstration routes without leaving dead links.
+[[redirects]]
+  from = "/gallery"
+  to = "/portfolio/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact/examples"
+  to = "/contact/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact/file-upload"
+  to = "/contact/"
+  status = 301
+  force = true
