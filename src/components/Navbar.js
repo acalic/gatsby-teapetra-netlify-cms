@@ -1,10 +1,24 @@
 import React from 'react'
-import { Link } from 'gatsby'
+import { Link, graphql, StaticQuery } from 'gatsby'
 //import logo from '../img/logo-blue.png'
 import logo1 from '../img/TPlogo1 gold.png'
 import logo2 from '../img/TPlogo1 gold2.png'
 import AniLink from "gatsby-plugin-transition-link/AniLink";
 import { Location } from '@reach/router';
+
+const portfolioCategories = [
+  { slug: 'wedding', label: 'Wedding' },
+  { slug: 'elopement', label: 'Elopement' },
+  { slug: 'lifestyle', label: 'Lifestyle' },
+]
+
+export const availablePortfolioCategories = edges =>
+  portfolioCategories.filter(category =>
+    edges.some(({ node }) =>
+      node.fields.slug.split('/')[1] === 'portfolio' &&
+      node.fields.slug.split('/')[2] === category.slug
+    )
+  )
 
 const Navbar = class extends React.Component {
   constructor(props) {
@@ -36,6 +50,7 @@ const Navbar = class extends React.Component {
   }
 
   render() {
+    const categories = this.props.portfolioCategories
     return (
       <nav
         className={"navbar" + (this.props.isHome ? " is-home" : "")}
@@ -79,38 +94,33 @@ const Navbar = class extends React.Component {
                 Portfolio
               </AniLink> */}
               
-              <div className="navbar-item dropdown">
-                <div className="dropdown-trigger">
-                  <button type="button" aria-controls="portfolio-menu">
-                    <Location>
-                      {({ location }) => {
-                        let urlSegments = location.pathname.split("/");
-                        return <span className={(urlSegments[1] === 'portfolio' ? 'active' : '')}>Portfolio</span>
-                      }}
-                    </Location>
-                  </button>
+              {categories.length > 0 && (
+                <div className="navbar-item dropdown">
+                  <div className="dropdown-trigger">
+                    <button type="button" aria-controls="portfolio-menu">
+                      <Location>
+                        {({ location }) => (
+                          <span className={location.pathname.split('/')[1] === 'portfolio' ? 'active' : ''}>
+                            Portfolio
+                          </span>
+                        )}
+                      </Location>
+                    </button>
+                  </div>
+                  <div className="dropdown-menu" id="portfolio-menu">
+                    <ul className="dropdown-content">
+                      {categories.map(category => (
+                        <li key={category.slug}>
+                          <AniLink fade duration={0.4} to={'/portfolio/' + category.slug} activeClassName="active" partiallyActive={true} className="dropdown-item">
+                            {category.label}
+                          </AniLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-                <div className="dropdown-menu" id="portfolio-menu">
-                  <ul className="dropdown-content">
-                    <li>
-                      <AniLink fade duration={0.4} to="/portfolio/wedding" activeClassName="active" partiallyActive={true} className="dropdown-item">
-                        Wedding
-                      </AniLink>
-                    </li>
-                    <li>
-                      <AniLink fade duration={0.4} to="/portfolio/elopement" activeClassName="active" partiallyActive={true} className="dropdown-item">
-                        Elopement
-                      </AniLink>
-                    </li>
-                    <li>
-                      <AniLink fade duration={0.4} to="/portfolio/lifestyle" activeClassName="active" partiallyActive={true} className="dropdown-item">
-                        Lifestyle
-                      </AniLink>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              
+              )}
+
               <div className="navbar-item dropdown">
                 <div className="dropdown-trigger">
                   <button type="button" aria-controls="musica-menu">
@@ -159,4 +169,23 @@ const Navbar = class extends React.Component {
   }
 }
 
-export default Navbar
+export default props => (
+  <StaticQuery
+    query={graphql`
+      query NavbarPortfolioCategories {
+        allMarkdownRemark(filter: { frontmatter: { templateKey: { eq: "portfolio-post" } } }) {
+          edges {
+            node {
+              fields {
+                slug
+              }
+            }
+          }
+        }
+      }
+    `}
+    render={data => (
+      <Navbar {...props} portfolioCategories={availablePortfolioCategories(data.allMarkdownRemark.edges)} />
+    )}
+  />
+)

@@ -23,6 +23,16 @@ export const PortfolioGallery = ({ data, props }) => {
     return filtered;
   }, []);
 
+  if (reduced.length === 0) {
+    return (
+      <div className="has-text-centered" style={{ padding: '4rem 1rem' }}>
+        <h1>More stories to come</h1>
+        <p>There are no published galleries in this category yet.</p>
+        <AniLink fade to="/portfolio/" className="btn">VIEW PORTFOLIO</AniLink>
+      </div>
+    )
+  }
+
   return (
     <div className="blog columns is-multiline">
       {reduced &&
@@ -37,7 +47,7 @@ export const PortfolioGallery = ({ data, props }) => {
                 imageInfo={{
                   image: post.frontmatter.featuredimage,
                   alt: `featured image thumbnail for post ${
-                    post.title
+                    post.frontmatter.title
                   }`,
                 }}
               />
@@ -57,13 +67,13 @@ PortfolioGallery.propTypes = {
   }),
 }
 
-export default (props, $gal) => (
+export default props => (
   <StaticQuery
     query={graphql`
-      query PortfolioGallery($gal: String) {
+      query PortfolioGallery {
         allMarkdownRemark(
           sort: { order: DESC, fields: [frontmatter___date] }
-          filter: {frontmatter: {templateKey: {eq: "portfolio-post"}}, fields: {slug:{regex: $gal}}}
+          filter: {frontmatter: {templateKey: {eq: "portfolio-post"}}}
         ) {
           edges {
             node {
@@ -82,6 +92,6 @@ export default (props, $gal) => (
         }
       }
     `}
-    render={(data, count) => <PortfolioGallery data={data} count={count} props={props} $gal={props.galleryName}/>}
+    render={data => <PortfolioGallery data={data} props={props} />}
   />
 )
