@@ -616,11 +616,6 @@ label.radio label
   .section--gradient
     margin-top: 1.5rem
 
-  .radio-group.dream-style
-    .radio:last-child
-      margin-left: 0
-      margin-top: 0.5rem
-
   .page-contact
     margin-top: 2rem
 
@@ -1588,12 +1583,77 @@ button.button.is-link
     .textarea
       font-size: 16px
 
-    .radio-group.dream-style .radio:last-child
-      margin: 0
-
 @media screen and (max-width: 480px)
   .home-editorial .home-explore .btn
     width: 100%
 
   .btn-scrolltop
     bottom: calc(.85rem + env(safe-area-inset-bottom, 0px))
+
+// Contact radio controls: use the native, keyboard-accessible circle and gold accent.
+// Keep the control and text on the same centre line, without legacy pseudo-elements.
+.page-contact .contact-form-grid .radio-group
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: .25rem 1.5rem
+  margin-top: .35rem
+
+  .radio
+    display: flex
+    align-items: center
+    gap: .55rem
+    position: relative
+    min-height: 44px
+    min-width: 0
+    margin: 0
+    padding: 0
+    line-height: 1.4
+    cursor: pointer
+
+    input[type="radio"]
+      position: static
+      left: auto
+      appearance: auto
+      -webkit-appearance: radio
+      accent-color: $primary
+      width: 18px
+      height: 18px
+      min-width: 18px
+      flex: 0 0 18px
+      margin: 0
+      padding: 0
+      border: 0
+      border-radius: 50%
+      box-shadow: none
+      cursor: pointer
+
+      &:focus-visible
+        outline: 2px solid $primary !important
+        outline-offset: 3px
+
+      + span
+        display: block
+        min-width: 0
+        padding: 0
+        line-height: 1.4
+        color: #555
+        overflow-wrap: break-word
+
+        &::before,
+        &::after
+          display: none
+          content: none
+
+@media screen and (max-width: 768px)
+  .page-contact .contact-form-grid .radio-group
+    display: grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    gap: 0 .75rem
+
+    .radio
+      font-size: .95rem
+
+@media screen and (max-width: 360px)
+  .page-contact .contact-form-grid .radio-group
+    grid-template-columns: minmax(0, 1fr)
