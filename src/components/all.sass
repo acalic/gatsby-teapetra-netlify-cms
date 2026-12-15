@@ -870,29 +870,38 @@ button.button.is-link
 .portfolio-photo-grid
   display: grid
   grid-template-columns: repeat(3, minmax(0, 1fr))
+  align-items: start
   gap: 12px
   margin: 1.5rem 0
 
 .portfolio-photo-tile
-  display: flex
-  align-items: center
-  justify-content: center
+  display: block
+  align-self: start
   width: 100%
-  aspect-ratio: 4 / 3
+  height: auto
   min-width: 0
+  min-height: 0
   padding: 0
+  margin: 0
   border: 0
-  background: transparent
-  box-shadow: none
+  border-radius: 0
+  background: transparent !important
+  box-shadow: none !important
   appearance: none
   -webkit-appearance: none
   cursor: zoom-in
-  overflow: hidden
+  line-height: 0
 
   img
     display: block
     width: 100%
-    height: 100%
+    max-width: 100%
+    height: auto
+    margin: 0
+    padding: 0
+    border: 0
+    box-shadow: none
+    background: transparent
     object-fit: contain !important
     transition: opacity .2s ease
 
