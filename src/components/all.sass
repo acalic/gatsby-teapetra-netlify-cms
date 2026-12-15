@@ -1456,3 +1456,144 @@ button.button.is-link
   .page-contact .contact-form-grid
     grid-template-columns: minmax(0, 1fr)
     gap: 1.4rem
+
+// Final navigation polish: editorial dropdowns and touch-friendly navigation.
+.navbar .dropdown-trigger
+  width: 100%
+
+  button
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    gap: .35rem
+    min-height: 44px
+
+  .dropdown-chevron
+    flex: none
+    opacity: .7
+    transition: transform .18s ease
+
+.navbar .dropdown.is-active .dropdown-chevron
+  transform: rotate(180deg)
+
+.navbar .dropdown .dropdown-menu
+  visibility: hidden
+  pointer-events: none
+  transition: none
+
+.navbar .dropdown.is-active .dropdown-menu
+  visibility: visible
+  pointer-events: auto
+
+.navbar .dropdown .dropdown-content
+  background: #fff
+  padding: .45rem
+  border-radius: 6px
+  border: 1px solid rgba($primary,.16)
+  box-shadow: 0 10px 28px rgba(43,37,35,.10)
+  list-style: none
+
+  li
+    margin: 0
+    padding: 0
+
+  a.dropdown-item
+    display: block
+    padding: .65rem .85rem
+    border-radius: 3px
+    font-size: .88rem
+    font-weight: 400
+    letter-spacing: .01em
+    line-height: 1.5
+    color: $body-color
+    text-transform: none
+    white-space: normal
+    text-align: left
+    transition: background .18s ease, color .18s ease
+
+    &:hover,
+    &:focus-visible,
+    &.active
+      background: #f7f3eb
+      color: $bronze-dark
+
+    &.active
+      box-shadow: inset 2px 0 0 $primary
+
+@media screen and (min-width: 1024px)
+  .navbar .navbar-item.dropdown
+    position: relative
+
+    .dropdown-menu
+      top: 100%
+      left: 0
+      min-width: 11rem
+      padding-top: .35rem
+
+  .navbar.is-home .dropdown-trigger .active
+    color: $gold-on-dark
+
+@media screen and (min-width: 1024px) and (max-width: 1199px)
+  .navbar .navbar-menu .navbar-item
+    margin: 0 4px
+    font-size: .95rem
+
+@media screen and (max-width: 1023px)
+  .navbar .container
+    width: 100%
+
+  .navbar .navbar-brand .logo
+    width: 120px
+    max-height: 52px !important
+    margin: 0
+    left: auto
+
+  .navbar .navbar-menu:not(.is-active)
+    display: none
+
+  .navbar .navbar-menu.is-active
+    height: auto
+    padding-bottom: .75rem
+
+    .navbar-start
+      height: auto
+
+    .navbar-item
+      min-height: 44px
+      margin: 0
+      padding: .35rem .75rem
+      font-size: 1rem
+
+  .navbar .dropdown .dropdown-menu
+    min-width: 0
+    padding: 0
+
+  .navbar .dropdown .dropdown-content
+    max-width: 320px
+    margin: .25rem auto .5rem
+    padding: .25rem
+    border: 0
+    box-shadow: none
+    background: #faf9f6
+
+    a.dropdown-item
+      padding: .7rem .85rem
+      min-height: 44px
+
+  .header-carousel
+    min-height: auto
+
+  .page-contact .contact-form-grid
+    .input,
+    .textarea
+      font-size: 16px
+
+    .radio-group.dream-style .radio:last-child
+      margin: 0
+
+@media screen and (max-width: 480px)
+  .home-editorial .home-explore .btn
+    width: 100%
+
+  .btn-scrolltop
+    bottom: calc(.85rem + env(safe-area-inset-bottom, 0px))

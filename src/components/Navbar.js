@@ -26,46 +26,86 @@ const Navbar = class extends React.Component {
     this.state = {
       active: false,
       openDropdown: null,
+      openedByHover: false,
     }
   }
+
+  componentDidMount() {
+    document.addEventListener('pointerdown', this.closeOutside)
+  }
+
+  componentWillUnmount() {
+    document.removeEventListener('pointerdown', this.closeOutside)
+  }
+
+  closeOutside = event => {
+    if (this.navElement && !this.navElement.contains(event.target) &&
+        (this.state.active || this.state.openDropdown)) this.closeMenu()
+  }
+
+  closeMenu = () => this.setState({ active: false, openDropdown: null, openedByHover: false })
 
   toggleHamburger = () => this.setState(state => ({
     active: !state.active,
     openDropdown: null,
+    openedByHover: false,
   }))
 
   toggleDropdown = name => this.setState(state => ({
-    openDropdown: state.openDropdown === name ? null : name,
+    openDropdown: state.openDropdown === name && !state.openedByHover ? null : name,
+    openedByHover: false,
   }))
 
   hoverDropdown = name => {
     if (typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px) and (hover: hover)').matches) {
-      this.setState({ openDropdown: name })
+      this.setState(state => state.openDropdown === name ? null : {
+        openDropdown: name,
+        openedByHover: Boolean(name),
+      })
     }
   }
+
+  closeDropdown = name => this.setState(state => state.openDropdown === name ? {
+    openDropdown: null,
+    openedByHover: false,
+  } : null)
 
   dropdownProps = name => ({
     className: 'navbar-item dropdown' + (this.state.openDropdown === name ? ' is-active' : ''),
     onMouseEnter: () => this.hoverDropdown(name),
     onMouseLeave: event => {
-      if (!event.currentTarget.contains(document.activeElement)) this.hoverDropdown(null)
+      if (!event.currentTarget.contains(document.activeElement) &&
+          typeof window !== 'undefined' &&
+          window.matchMedia('(min-width: 1024px) and (hover: hover)').matches) {
+        this.closeDropdown(name)
+      }
     },
     onBlur: event => {
-      if (!event.currentTarget.contains(event.relatedTarget)) this.setState({ openDropdown: null })
+      if (!event.currentTarget.contains(event.relatedTarget)) this.closeDropdown(name)
     },
     onKeyDown: event => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && this.state.openDropdown === name) {
+        event.stopPropagation()
         event.currentTarget.querySelector('button').focus()
-        this.setState({ openDropdown: null })
+        this.closeDropdown(name)
       }
     },
   })
+
+  handleNavKeyDown = event => {
+    if (event.key === 'Escape' && this.state.active) {
+      this.closeMenu()
+      if (this.burger) this.burger.focus()
+    }
+  }
 
   render() {
     const categories = this.props.portfolioCategories
     return (
       <nav
         className={"navbar" + (this.props.isHome ? " is-home" : "")}
+        ref={element => { this.navElement = element }}
+        onKeyDown={this.handleNavKeyDown}
         role="navigation"
         aria-label="main-navigation"
       >
@@ -78,6 +118,7 @@ const Navbar = class extends React.Component {
             <button
               className={`navbar-burger burger ${this.state.active ? 'is-active' : ''}`}
               type="button"
+              ref={element => { this.burger = element }}
               aria-label="Toggle navigation"
               aria-controls="navMenu"
               aria-expanded={this.state.active}
@@ -90,6 +131,9 @@ const Navbar = class extends React.Component {
           </div>
           <div
             id="navMenu"
+            onClick={event => {
+              if (event.target.closest && event.target.closest("a")) this.closeMenu()
+            }}
             className={`navbar-menu ${this.state.active ? 'is-active' : ''}`}
           >
             <div 
@@ -117,6 +161,9 @@ const Navbar = class extends React.Component {
                           </span>
                         )}
                       </Location>
+                    <svg className="dropdown-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+                        <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
                     </button>
                   </div>
                   <div className="dropdown-menu" id="portfolio-menu">
@@ -142,7 +189,10 @@ const Navbar = class extends React.Component {
                         return <span className={(urlSegments[1] === 'musica' ? 'active' : '')}>Musica</span>
                       }}
                     </Location>
-                  </button>
+                  <svg className="dropdown-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+                        <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </button>
                 </div>
                 <div className="dropdown-menu" id="musica-menu">
                   <ul className="dropdown-content">
