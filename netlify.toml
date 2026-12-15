@@ -5,3 +5,19 @@
 [build.environment]
   YARN_VERSION = "1.9.4"
   YARN_FLAGS = "--no-ignore-optional"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Archived demo: prevent native form submission even without the React handler.
+[[headers]]
+  for = "/contact"
+  [headers.values]
+    Content-Security-Policy = "form-action 'none'"
+
+[[headers]]
+  for = "/contact/*"
+  [headers.values]
+    Content-Security-Policy = "form-action 'none'"

@@ -6,8 +6,8 @@ export default () => (
     <section className="section page-contact-thanks">
       <div className="container">
         <div className="content">
-          <h1>Thank you!</h1>
-          <p>I will get back to you soon</p>
+          <h1>Contact form unavailable</h1>
+          <p>This website is an archived portfolio demonstration. The contact form is unavailable and your message has not been sent.</p>
         </div>
       </div>
     </section>
