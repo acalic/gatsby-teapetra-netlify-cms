@@ -18,7 +18,7 @@ Nesezonsko cvijeće uvozi se iz daleka. I dok to isto cvijeće preleti kilometre
 
 Poklone za goste možete pripremiti u obliku terakotnih pitara ili zamoliti neku Udrugu da za Vas angažira djecu koja bi rado svojim kreativnim radom izradila figurice ili male svijeće. Ne biste vjerovali koliko su ovakva vjenčanja jeftinija- na njima štedite. Još jedan detalj kojem svi teže zbog ,,wow’’ efekta na samom vjenčanju jest - vatromet. Pokušajte radije s photocornerom, dekoracijama ili neočekivanom romantičnom glazbenom točkom. S glazbom ne možete pogriješiti jer se ista može ukomponirati u bilo kakvu Vašu želju.
 
-![](https://res.cloudinary.com/teapetradotcom/image/upload/v1616837434/_MG_6035_xsbrzh.jpg)
+![Lemons in a glass jar](https://res.cloudinary.com/teapetradotcom/image/upload/v1616837434/_MG_6035_xsbrzh.jpg)
 
 Stoje tu tri razloga koji su ti okidač za odabir održivog vjenčanja:
 
@@ -26,10 +26,8 @@ Stoje tu tri razloga koji su ti okidač za odabir održivog vjenčanja:
 2. **Ušteda novca** 
 3. **Inspirirati ćeš druge** 
 
-# Vaša svijest je vaš teritorij. Iskoristite sve prilike koje možete od dekoracije do glazbe. Budite kreativni i van okvira.
+## Vaša svijest je vaš teritorij. Iskoristite sve prilike koje možete od dekoracije do glazbe. Budite kreativni i van okvira.
 
 Vaša,
 
 **TP**
-
-![]()

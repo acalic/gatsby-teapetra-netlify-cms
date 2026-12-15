@@ -10,38 +10,44 @@ export const BlogPostTemplate = ({
   content,
   contentComponent,
   description,
+  date,
+  dateTime,
   tags,
   title,
   helmet,
 }) => {
   const PostContent = contentComponent || Content
+  const hasDescription = description && description.trim() && !/^\*+$/.test(description.trim())
 
   return (
-    <section className="section">
+    <section className="section blog-article">
       {helmet || ''}
-      <div className="container content">
-        <div className="columns">
-          <div className="column is-10 is-offset-1">
-            <h1 className="title has-text-weight-bold is-bold-light">
-              {title}
-            </h1>
-            <p>{description}</p>
-            <PostContent className="article-media" content={content} />
-            {tags && tags.length ? (
-              <div className="post-tags">
-                <h4>Tags</h4>
-                <ul className="taglist tag-chips">
-                  {tags.map(tag => (
-                    <li key={tag + `tag`}>
-                      <Link to={`/tags/${kebabCase(tag)}/`}>{tag}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </div>
-        </div>
-      </div>
+      <article className="content blog-article-inner">
+        <nav className="blog-article-navigation" aria-label="Blog navigation">
+          <Link to="/blog/">← Back to blog</Link>
+        </nav>
+        <header className="blog-article-header">
+          {date && <time className="blog-article-date" dateTime={dateTime}>{date}</time>}
+          <h1 className="title">{title}</h1>
+          {hasDescription && <p className="blog-article-description">{description}</p>}
+        </header>
+        <PostContent className="article-media blog-article-body" content={content} />
+        {tags && tags.length > 0 && (
+          <section className="post-tags" aria-label="Article tags">
+            <h2>Tags</h2>
+            <ul className="taglist tag-chips">
+              {tags.map(tag => (
+                <li key={tag}>
+                  <Link to={`/tags/${kebabCase(tag)}/`}>{tag}</Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <nav className="blog-article-end" aria-label="More stories">
+          <Link to="/blog/" className="btn">VIEW ALL STORIES</Link>
+        </nav>
+      </article>
     </section>
   )
 }
@@ -50,6 +56,9 @@ BlogPostTemplate.propTypes = {
   content: PropTypes.node.isRequired,
   contentComponent: PropTypes.func,
   description: PropTypes.string,
+  date: PropTypes.string,
+  dateTime: PropTypes.string,
+  tags: PropTypes.arrayOf(PropTypes.string),
   title: PropTypes.string,
   helmet: PropTypes.object,
 }
@@ -63,6 +72,8 @@ const BlogPost = ({ data }) => {
         content={post.html}
         contentComponent={HTMLContent}
         description={post.frontmatter.description}
+        date={post.frontmatter.date}
+        dateTime={post.frontmatter.dateTime}
         helmet={
           <Helmet titleTemplate="%s | Blog">
             <title>{`${post.frontmatter.title}`}</title>
@@ -94,6 +105,7 @@ export const pageQuery = graphql`
       html
       frontmatter {
         date(formatString: "MMMM DD, YYYY")
+        dateTime: date(formatString: "YYYY-MM-DD")
         title
         description
         tags
