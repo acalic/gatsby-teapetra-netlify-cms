@@ -159,20 +159,18 @@ IndexPageTemplate.propTypes = {
 const IndexPage = ({ data }) => {
   const { frontmatter } = data.markdownRemark
 
-  const images = [
-    {
-      original: frontmatter.mainCarousel.image1,
-      thumbnail: '',
-    },
-    {
-      original: frontmatter.mainCarousel.image2,
-      thumbnail: ''
-    },
-    {
-      original: frontmatter.mainCarousel.image3,
-      thumbnail: ''
+  const images = ['image1', 'image2', 'image3'].map(key => {
+    const source = frontmatter.mainCarousel[key]
+    const upload = 'https://res.cloudinary.com/teapetradotcom/image/upload/'
+    if (!source.startsWith(upload)) return { original: source }
+
+    const resized = width => source.replace(upload, upload + 'c_limit,w_' + width + ',f_auto,q_auto/')
+    return {
+      original: resized(1920),
+      srcSet: [640, 1024, 1600, 1920, 2560].map(width => resized(width) + ' ' + width + 'w').join(', '),
+      sizes: '100vw'
     }
-  ]
+  })
 
   return (
     <Layout isHome>
