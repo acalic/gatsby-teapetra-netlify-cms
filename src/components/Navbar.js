@@ -38,7 +38,7 @@ const Navbar = class extends React.Component {
   render() {
     return (
       <nav
-        className={"navbar " + (this.props.isHome && 'is-home')}
+        className={"navbar" + (this.props.isHome ? " is-home" : "")}
         role="navigation"
         aria-label="main-navigation"
       >
@@ -50,9 +50,11 @@ const Navbar = class extends React.Component {
             {/* Hamburger menu */}
             <button
               className={`navbar-burger burger ${this.state.navBarActiveClass}`}
-              data-target="navMenu"
+              type="button"
+              aria-label="Toggle navigation"
+              aria-controls="navMenu"
+              aria-expanded={this.state.active}
               onClick={() => this.toggleHamburger()}
-              onKeyDown={() => this.toggleHamburger()}
             >
               <span />
               <span />
@@ -79,64 +81,64 @@ const Navbar = class extends React.Component {
               
               <div className="navbar-item dropdown">
                 <div className="dropdown-trigger">
-                  <div aria-haspopup="true" aria-controls="dropdown-menu">
+                  <button type="button" aria-controls="portfolio-menu">
                     <Location>
                       {({ location }) => {
                         let urlSegments = location.pathname.split("/");
                         return <span className={(urlSegments[1] === 'portfolio' ? 'active' : '')}>Portfolio</span>
                       }}
                     </Location>
-                  </div>
+                  </button>
                 </div>
-                <div className="dropdown-menu" id="dropdown-menu" role="menu">
+                <div className="dropdown-menu" id="portfolio-menu">
                   <ul className="dropdown-content">
-                    <AniLink fade duration={0.4} to="/portfolio/wedding" activeClassName="active" partiallyActive={true} getProps={({isPartiallyCurrent}) => isPartiallyCurrent ? { style: {background: 'red'}} : null}>
-                      <li className="dropdown-item">
+                    <li>
+                      <AniLink fade duration={0.4} to="/portfolio/wedding" activeClassName="active" partiallyActive={true} className="dropdown-item">
                         Wedding
-                      </li>
-                    </AniLink>
-                    <AniLink fade duration={0.4} to="/portfolio/elopement" activeClassName="active" partiallyActive={true}>
-                      <li className="dropdown-item">
+                      </AniLink>
+                    </li>
+                    <li>
+                      <AniLink fade duration={0.4} to="/portfolio/elopement" activeClassName="active" partiallyActive={true} className="dropdown-item">
                         Elopement
-                      </li>
-                    </AniLink>
-                    <AniLink fade duration={0.4} to="/portfolio/lifestyle" activeClassName="active" partiallyActive={true}>
-                      <li className="dropdown-item">
+                      </AniLink>
+                    </li>
+                    <li>
+                      <AniLink fade duration={0.4} to="/portfolio/lifestyle" activeClassName="active" partiallyActive={true} className="dropdown-item">
                         Lifestyle
-                      </li>
-                    </AniLink>
+                      </AniLink>
+                    </li>
                   </ul>
                 </div>
               </div>
               
               <div className="navbar-item dropdown">
                 <div className="dropdown-trigger">
-                  <div aria-haspopup="true" aria-controls="dropdown-menu">
+                  <button type="button" aria-controls="musica-menu">
                     <Location>
                       {({ location }) => {
                         let urlSegments = location.pathname.split("/");
                         return <span className={(urlSegments[1] === 'musica' ? 'active' : '')}>Musica</span>
                       }}
                     </Location>
-                  </div>
+                  </button>
                 </div>
-                <div className="dropdown-menu" id="dropdown-menu" role="menu">
+                <div className="dropdown-menu" id="musica-menu">
                   <ul className="dropdown-content">
-                    <AniLink fade duration={0.4} to="/musica/biography" activeClassName="active" partiallyActive={true}>
-                      <li className="dropdown-item">
+                    <li>
+                      <AniLink fade duration={0.4} to="/musica/biography" activeClassName="active" partiallyActive={true} className="dropdown-item">
                         Biography
-                      </li>
-                    </AniLink>
-                    <AniLink fade duration={0.4} to="/musica/videos" activeClassName="active" partiallyActive={true}>
-                      <li className="dropdown-item">
+                      </AniLink>
+                    </li>
+                    <li>
+                      <AniLink fade duration={0.4} to="/musica/videos" activeClassName="active" partiallyActive={true} className="dropdown-item">
                         Videos
-                      </li>
-                    </AniLink>
-                    <AniLink fade duration={0.4} to="/musica/prices" activeClassName="active" partiallyActive={true}>
-                      <li className="dropdown-item">
+                      </AniLink>
+                    </li>
+                    <li>
+                      <AniLink fade duration={0.4} to="/musica/prices" activeClassName="active" partiallyActive={true} className="dropdown-item">
                         Prices
-                      </li>
-                    </AniLink>
+                      </AniLink>
+                    </li>
                   </ul>
                 </div>
               </div>

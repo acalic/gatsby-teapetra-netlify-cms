@@ -1,6 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import { graphql } from 'gatsby'
+import Helmet from 'react-helmet'
 
 import AniLink from "gatsby-plugin-transition-link/AniLink";
 
@@ -12,6 +13,51 @@ import './index-page.scss';
 
 import ScrollAnimation from 'react-animate-on-scroll';
 
+const cloudinaryUpload = 'https://res.cloudinary.com/teapetradotcom/image/upload/'
+const heroWidths = [480, 640, 768, 1024, 1280, 1600, 1920, 2560]
+
+export const buildCarouselImages = (carousel = {}) =>
+  ['image1', 'image2', 'image3'].map((key, index) => {
+    const source = (carousel || {})[key]
+    if (typeof source !== 'string' || !source) return null
+
+    const item = { original: source, originalAlt: '', primary: index === 0 }
+    // CMS currently stores versioned original URLs. Avoid stacking transformations.
+    if (!source.startsWith(cloudinaryUpload) ||
+        !/^v\d+\//.test(source.slice(cloudinaryUpload.length))) return item
+
+    const resized = width =>
+      source.replace(cloudinaryUpload, cloudinaryUpload + 'c_limit,w_' + width + ',f_auto,q_auto:good/')
+    return {
+      ...item,
+      original: resized(1920),
+      fallback: source,
+      srcSet: heroWidths.map(width => resized(width) + ' ' + width + 'w').join(', '),
+      sizes: '100vw',
+    }
+  }).filter(Boolean)
+
+const renderHeroImage = item => (
+  <div className="image-gallery-image">
+    <img
+      src={item.original}
+      srcSet={item.srcSet}
+      sizes={item.sizes}
+      alt={item.originalAlt}
+      loading={item.primary ? 'eager' : 'lazy'}
+      fetchpriority={item.primary ? 'high' : 'low'}
+      onError={event => {
+        const image = event.currentTarget
+        if (item.fallback && image.getAttribute('src') !== item.fallback) {
+          image.removeAttribute('srcset')
+          image.removeAttribute('sizes')
+          image.src = item.fallback
+        }
+      }}
+    />
+  </div>
+)
+
 export const IndexPageTemplate = ({
   textColorWhite,
   image,
@@ -21,8 +67,7 @@ export const IndexPageTemplate = ({
   mainpitch,
   description,
   intro,
-  mainCarousel,
-  mainCarouselFormated
+  mainCarousel
 }) => (
   <div>
     {/* <div
@@ -75,7 +120,8 @@ export const IndexPageTemplate = ({
     </div> */}
     <div className="header-carousel margin-top-0">
       <ImageGallery
-        items={mainCarouselFormated}
+        items={buildCarouselImages(mainCarousel)}
+        renderItem={renderHeroImage}
         showThumbnails={false}
         showPlayButton={false}
         showFullscreenButton={false}
@@ -159,26 +205,15 @@ IndexPageTemplate.propTypes = {
 const IndexPage = ({ data }) => {
   const { frontmatter } = data.markdownRemark
 
-  const images = ['image1', 'image2', 'image3'].map(key => {
-    const source = frontmatter.mainCarousel[key]
-    const upload = 'https://res.cloudinary.com/teapetradotcom/image/upload/'
-    if (!source.startsWith(upload)) return { original: source }
-
-    const resized = width => source.replace(upload, upload + 'c_limit,w_' + width + ',f_auto,q_auto/')
-    return {
-      original: resized(1920),
-      srcSet: [640, 1024, 1600, 1920, 2560].map(width => resized(width) + ' ' + width + 'w').join(', '),
-      sizes: '100vw'
-    }
-  })
-
   return (
     <Layout isHome>
+      <Helmet>
+        <link rel="preconnect" href="https://res.cloudinary.com" />
+      </Helmet>
       <IndexPageTemplate
         title={frontmatter.title}
         description={frontmatter.description}
         mainCarousel={frontmatter.mainCarousel}
-        mainCarouselFormated={images}
       />
     </Layout>
   )

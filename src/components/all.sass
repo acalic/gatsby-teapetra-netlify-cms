@@ -3,7 +3,15 @@
 
 // Config vars
 $primary: #80621e
+$gold-on-dark: #eed189
+$bronze-dark: #654b14
 $link: $primary
+$link-hover: $bronze-dark
+$link-focus: $bronze-dark
+$link-active: $bronze-dark
+$link-focus-border: $primary
+$input-focus-border-color: $primary
+$input-focus-box-shadow-color: rgba($primary, 0.25)
 $primary-invert: #fff
 
 $body-color: #333
@@ -81,11 +89,6 @@ hr.separator
 
 .is-home
   position: absolute !important
-  .navbar-item
-    color: rgba(#fff, 0.8)
-
-    &:hover
-      color: #eed189 !important
 
 .navbar
   background: transparent !important
@@ -164,7 +167,8 @@ hr.separator
       &:hover
         color: $primary
 
-  &:hover
+  &:hover,
+  &:focus-within
     .dropdown-menu
       height: 100%
       opacity: 1
@@ -189,15 +193,7 @@ hr.separator
   // position: absolute;
   // top: 0;
   // left: 0;
-  &::after
-    content: "" // ::before and ::after both require content
-    position: absolute
-    top: 0
-    left: 0
-    width: 100%
-    height: 100%
-    background-image: linear-gradient(0deg, transparent, #1d1d1d)
-    opacity: 0.7
+  // The slide itself has a top-only gradient in index-page.scss.
 
 .content h1,
 .content h2,
@@ -509,7 +505,7 @@ $menu-label-color: $white-ter
   top: 0
   width: 18px
   height: 18px
-  border: 1px solid #ddd
+  border: 1px solid $primary
   border-radius: 100%
   background: #fff
 
@@ -662,7 +658,7 @@ label.radio label
   display: none !important
 
 @media screen and (min-width: 1024px)
-  .navbar:not(.is-home)
+  .navbar
     .container
       width: 100%
       max-width: none
@@ -676,3 +672,94 @@ label.radio label
 
     .navbar-menu
       flex-grow: 0
+
+// Shared brand interaction states (after Bulma).
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible
+  outline: 2px solid $primary !important
+  outline-offset: 3px
+
+button.button.is-link
+  background: $primary !important
+  color: $primary-invert !important
+  border-color: $primary
+
+  &:hover,
+  &:focus,
+  &:active
+    background: $bronze-dark !important
+    color: $primary-invert !important
+
+.page-contact .control input:not([type="radio"]):focus,
+.page-contact .textarea:focus
+  border-color: $primary
+  box-shadow: 0 1px 0 $primary
+
+[type="radio"]:focus + span:before
+  outline: 2px solid $primary
+  outline-offset: 3px
+
+.navbar .dropdown-trigger button
+  font: inherit
+  text-transform: inherit
+  color: inherit
+  background: transparent
+  border: 0
+  padding: 0
+  cursor: pointer
+
+.navbar .dropdown-content a
+  color: $body-color
+
+  &:hover,
+  &:focus,
+  &.active
+    color: $primary
+
+.navbar .dropdown-content a.active .dropdown-item,
+.navbar .dropdown-trigger .active
+  color: $primary
+
+.footer-separator
+  width: fit-content
+  max-width: 100%
+  background-color: $primary
+  -webkit-mask-position: center
+  mask-position: center
+  -webkit-mask-size: contain
+  mask-size: contain
+  -webkit-mask-repeat: no-repeat
+  mask-repeat: no-repeat
+
+  img
+    display: block
+    visibility: hidden
+
+@media screen and (min-width: 1024px)
+  .navbar.is-home .navbar-menu .navbar-start > .navbar-item
+    color: #fff
+
+    &:hover,
+    &:focus,
+    &:focus-within
+      color: $gold-on-dark !important
+
+    &:focus-visible,
+    .dropdown-trigger button:focus-visible
+      outline-color: $gold-on-dark !important
+
+    .dropdown-content a:focus-visible
+      outline-color: $primary !important
+
+  .navbar.is-home .navbar-brand a:focus-visible
+    outline-color: $gold-on-dark !important
+
+@media screen and (max-width: 1023px)
+  .navbar.is-home .navbar-menu .navbar-item
+    &:hover,
+    &:focus,
+    &:focus-within
+      color: $primary !important

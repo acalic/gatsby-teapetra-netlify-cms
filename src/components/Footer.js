@@ -13,7 +13,9 @@ const Footer = class extends React.Component {
           <div className="container has-text-black">
             <h4 id="footer-tagline">ROMANTIC. IDEALIST.</h4>
             {/*<hr className="separator"></hr>*/}
-            <img className="separator" src={separator} alt="Separator"/>
+            <span className="separator footer-separator" aria-hidden="true" style={{ WebkitMaskImage: `url("${separator}")`, maskImage: `url("${separator}")` }}>
+              <img src={separator} alt=""/>
+            </span>
             <div className="column">
               TeaPetra 2020.
             </div>

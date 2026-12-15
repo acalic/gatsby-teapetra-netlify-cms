@@ -55,35 +55,6 @@
     position: relative;
 }
 
-@media screen and (min-width: 1024px) {
-    .navbar.is-home {
-        .container {
-            width: 100%;
-            max-width: none;
-            padding: 8px 3vw;
-            flex-direction: row !important;
-            justify-content: space-between;
-        }
-
-        .navbar-brand .logo {
-            width: 115px;
-            margin: 0;
-        }
-
-        .navbar-menu {
-            flex-grow: 0;
-
-            .navbar-start > .navbar-item {
-                color: #fff;
-
-                &:hover, &:focus, &:focus-within {
-                    color: #eed189 !important;
-                }
-            }
-        }
-    }
-}
-
 .header-carousel .image-gallery {
     .image-gallery-left-nav, .image-gallery-right-nav {
         opacity: .35;
