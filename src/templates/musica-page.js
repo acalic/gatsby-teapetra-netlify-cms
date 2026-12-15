@@ -6,8 +6,14 @@ import Layout from '../components/Layout'
 import Content, { HTMLContent } from '../components/Content'
 //import PreviewCompatibleImage from '../components/PreviewCompatibleImage'
 
-export const MusicaPageTemplate = ({ title, content, contentComponent, isRepertoire = false, isBiography = false }) => {
+export const MusicaPageTemplate = ({ title, content, contentComponent, isRepertoire = false, isBiography = false, isVideos = false }) => {
   const PageContent = contentComponent || Content
+  const contentClasses = [
+    "content article-media",
+    (isRepertoire || /^repertoar$/i.test(title || "")) && "repertoire-content",
+    (isBiography || /^(bio|biography)$/i.test(title || "")) && "biography-content",
+    (isVideos || /^videos$/i.test(title || "")) && "music-videos-content",
+  ].filter(Boolean).join(" ")
 
   return (
     <section className="section section--gradient page-musica">
@@ -20,7 +26,7 @@ export const MusicaPageTemplate = ({ title, content, contentComponent, isReperto
               </h1>
               <div className="page-musica-content">
 
-                  <PageContent className={"content article-media" + (isRepertoire || /^repertoar$/i.test(title || "") ? " repertoire-content" : "") + (isBiography || /^bio$/i.test(title || "") ? " biography-content" : "")} content={content} />
+                  <PageContent className={contentClasses} content={content} />
 
               </div>
             </div>
@@ -37,6 +43,7 @@ MusicaPageTemplate.propTypes = {
   contentComponent: PropTypes.func,
   isRepertoire: PropTypes.bool,
   isBiography: PropTypes.bool,
+  isVideos: PropTypes.bool,
 }
 
 const MusicaPage = ({ data }) => {
@@ -53,6 +60,7 @@ const MusicaPage = ({ data }) => {
         title={post.frontmatter.title}
         isRepertoire={/^\/musica\/prices\/?$/.test(post.fields.slug)}
         isBiography={/^\/musica\/biography\/?$/.test(post.fields.slug)}
+        isVideos={/^\/musica\/videos\/?$/.test(post.fields.slug)}
         content={post.html}
       />
     </Layout>
