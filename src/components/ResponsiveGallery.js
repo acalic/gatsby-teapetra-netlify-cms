@@ -1,118 +1,51 @@
-import React, { Component } from "react";
-import PropTypes from "prop-types";
-import Masonry from "react-masonry-component";
-
-import Carousel, { Modal, ModalGateway } from "react-images";
-
-const masonryOptions = {
-  transitionDuration: 0,
-  gutter: 10,
-  percentPosition: true,
-  columnWidth: 360,
-  fitWidth: true,
-  horizontalOrder: true,
-  initLayout: true,
-  resize: true
-};
+import React, { Component } from 'react'
+import PropTypes from 'prop-types'
+import Carousel, { Modal, ModalGateway } from 'react-images'
+import { responsivePhoto, restoreOriginal } from './responsivePhoto'
 
 export default class ResponsiveGallery extends Component {
-  constructor(props) {
-    super(props);
+  state = { lightboxIsOpen: false, currentImage: 0 }
+  lastTrigger = null
 
-    this.state = {
-      lightboxIsOpen: false,
-      currentImage: 0,
-    };
+  openLightbox = (index, event) => {
+    this.lastTrigger = event.currentTarget
+    this.setState({ currentImage: index, lightboxIsOpen: true })
+  }
 
-    this.closeLightbox = this.closeLightbox.bind(this);
-    this.gotoNext = this.gotoNext.bind(this);
-    this.gotoPrevious = this.gotoPrevious.bind(this);
-    this.gotoImage = this.gotoImage.bind(this);
-    this.handleClickImage = this.handleClickImage.bind(this);
-    this.openLightbox = this.openLightbox.bind(this);
-  }
-  openLightbox(index, event) {
-    event.preventDefault();
-    this.setState({
-      currentImage: index,
-      lightboxIsOpen: true,
-    });
-  }
-  closeLightbox() {
-    this.setState({
-      currentImage: 0,
-      lightboxIsOpen: false,
-    });
-  }
-  gotoPrevious() {
-    this.setState({
-      currentImage: this.state.currentImage - 1,
-    });
-  }
-  gotoNext() {
-    this.setState({
-      currentImage: this.state.currentImage + 1,
-    });
-  }
-  gotoImage(index) {
-    this.setState({
-      currentImage: index,
-    });
-  }
-  handleClickImage() {
-    if (this.state.currentImage === this.props.images.length - 1) return;
-
-    this.gotoNext();
-  }
-  renderGallery() {
-    const { images } = this.props;
-    if (!images) return;
-
-    const gallery = images.map((obj, i) => {
-      return (
-        <div key={i} className={`grid-item`}>
-          <img
-            alt=''
-            onClick={(e) => this.openLightbox(i, e)}
-            src={obj.thumbnail}
-            className={`gallery-img`}
-          />
-        </div>
-      );
-    });
-
-    return (
-      <Masonry
-        className={"grid"} // default ''
-        options={masonryOptions}
-        disableImagesLoaded={false}
-        updateOnEachImageLoad={true}
-      >
-        {gallery}
-      </Masonry>
-    );
+  closeLightbox = () => {
+    this.setState({ lightboxIsOpen: false }, () => {
+      if (this.lastTrigger) this.lastTrigger.focus()
+    })
   }
 
   render() {
+    const { images = [] } = this.props
     return (
-      <div className={`content container`}>
-        {this.renderGallery()}
+      <div className="portfolio-photo-gallery">
+        <div className="portfolio-photo-grid">
+          {images.map((photo, index) => {
+            const { fallback, ...image } = responsivePhoto(photo.thumbnail || photo.src,
+              [320, 480, 640, 960], '(max-width: 600px) 90vw, (max-width: 1023px) 45vw, 340px')
+            return (
+              <button type="button" className="portfolio-photo-tile" key={index}
+                aria-label={'Open photograph ' + (index + 1)}
+                onClick={event => this.openLightbox(index, event)}>
+                <img {...image} alt="" loading={index < 3 ? 'eager' : 'lazy'}
+                  decoding="async" onError={event => restoreOriginal(event, fallback)} />
+              </button>
+            )
+          })}
+        </div>
         <ModalGateway>
-          {this.state.lightboxIsOpen ? (
+          {this.state.lightboxIsOpen && (
             <Modal onClose={this.closeLightbox}>
-              <Carousel
-                currentIndex={this.state.currentImage}
-                views={this.props.images}
-              />
+              <Carousel currentIndex={this.state.currentImage} views={images} />
             </Modal>
-          ) : null}
+          )}
         </ModalGateway>
       </div>
-    );
+    )
   }
 }
 
-ResponsiveGallery.propTypes = {
-  images: PropTypes.array,
-  showThumbnails: PropTypes.bool,
-};
+ResponsiveGallery.propTypes = { images: PropTypes.array }

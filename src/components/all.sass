@@ -2,7 +2,16 @@
 @import "~animate.css/animate.min.css"
 
 // Config vars
-$primary: #2d7aa4
+$primary: #80621e
+$gold-on-dark: #eed189
+$bronze-dark: #654b14
+$link: $primary
+$link-hover: $bronze-dark
+$link-focus: $bronze-dark
+$link-active: $bronze-dark
+$link-focus-border: $primary
+$input-focus-border-color: $primary
+$input-focus-box-shadow-color: rgba($primary, 0.25)
 $primary-invert: #fff
 
 $body-color: #333
@@ -35,16 +44,31 @@ button.is-link
   background: $primary !important
 
 .btn-scrolltop
-  border-radius: 4px
-  width: 40px
-  height: 40px
+  position: fixed
+  right: 1.25rem
+  bottom: 1.25rem
+  z-index: 20
+  width: 44px
+  height: 44px
   display: flex
+  align-items: center
   justify-content: center
-  opacity: 0.7 !important
+  padding: 0
+  border: 1px solid $primary
+  border-radius: 50%
+  background: #fff
+  color: $primary
+  cursor: pointer
+  box-shadow: 0 2px 8px rgba(0,0,0,.08)
+  transition: background .2s ease, color .2s ease
+
+  &:hover,
+  &:active
+    background: $primary
+    color: #fff
 
   svg
-    width: 20px
-    fill: rgba(255, 255, 255, 0.85)
+    flex: none
 
 .separator
   display: block
@@ -80,11 +104,6 @@ hr.separator
 
 .is-home
   position: absolute !important
-  .navbar-item
-    color: rgba(#fff, 0.8)
-
-    &:hover
-      color: #3a98cc !important
 
 .navbar
   background: transparent !important
@@ -163,9 +182,9 @@ hr.separator
       &:hover
         color: $primary
 
-  &:hover
+  &.is-active
     .dropdown-menu
-      height: 100%
+      height: auto
       opacity: 1
 
     .dropdown-content
@@ -189,7 +208,7 @@ hr.separator
   // top: 0;
   // left: 0;
   &::after
-    content: "" // ::before and ::after both require content
+    content: ""
     position: absolute
     top: 0
     left: 0
@@ -197,6 +216,7 @@ hr.separator
     height: 100%
     background-image: linear-gradient(0deg, transparent, #1d1d1d)
     opacity: 0.7
+    pointer-events: none
 
 .content h1,
 .content h2,
@@ -286,10 +306,10 @@ footer.footer
   padding: 3rem 1.5rem 1rem
   background-color: transparent
 
-footer .social-icons a
+footer .social-icons .social-icon
   margin: 0 0.5rem
 
-footer .social-icons a img
+footer .social-icons .social-icon img
   width: 1.3em
   height: 1.3em
 
@@ -508,7 +528,7 @@ $menu-label-color: $white-ter
   top: 0
   width: 18px
   height: 18px
-  border: 1px solid #ddd
+  border: 1px solid $primary
   border-radius: 100%
   background: #fff
 
@@ -555,7 +575,7 @@ label.radio label
     left: 74px
     margin-left: 3rem
   .navbar-burger
-    margin: 3rem
+    margin: 0 0 0 auto
 
 +mobile
   .blog-list-item header
@@ -596,11 +616,6 @@ label.radio label
   .section--gradient
     margin-top: 1.5rem
 
-  .radio-group.dream-style
-    .radio:last-child
-      margin-left: 0
-      margin-top: 0.5rem
-
   .page-contact
     margin-top: 2rem
 
@@ -613,35 +628,6 @@ label.radio label
   .section 
     padding: 0.5rem 1.5rem
   
-  .navbar-menu
-    height: 0
-    opacity: 0
-    padding: 0
-    background-color: transparent
-    display: block
-
-    .navbar-item
-      display: none
-
-    &.is-active
-      padding: 0.5rem 0
-
-    &.is-active,
-    &.is-active .navbar-start
-      height: 100%
-      opacity: 1
-
-      .navbar-item
-        display: block
-
-  .navbar-start
-    height: 0
-    opacity: 0
-      
-  .navbar a.navbar-item.active
-    max-width: 120px !important
-    margin: 0 auto
-    
   .is-home
     position: relative !important
 
@@ -659,3 +645,1345 @@ label.radio label
 
 .hidden
   display: none !important
+
+@media screen and (min-width: 1024px)
+  .navbar
+    .container
+      width: 100%
+      max-width: none
+      padding: 8px 3vw
+      flex-direction: row !important
+      justify-content: space-between
+
+    .navbar-brand .logo
+      width: 115px
+      margin: 0
+
+    .navbar-menu
+      flex-grow: 0
+
+// Shared brand interaction states (after Bulma).
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible
+  outline: 2px solid $primary !important
+  outline-offset: 3px
+
+button.button.is-link
+  background: $primary !important
+  color: $primary-invert !important
+  border-color: $primary
+
+  &:hover,
+  &:focus,
+  &:active
+    background: $bronze-dark !important
+    color: $primary-invert !important
+
+.page-contact .control input:not([type="radio"]):focus
+  outline: none !important
+  border-color: transparent
+  border-bottom-color: $primary
+  box-shadow: 0 1px 0 $primary
+
+.page-contact .textarea:focus
+  outline: none !important
+  border-color: #dbdbdb
+  border-bottom-color: $primary
+  box-shadow: 0 1px 0 $primary
+
+[type="radio"]:focus + span:before
+  outline: 2px solid $primary
+  outline-offset: 3px
+
+.navbar .dropdown-trigger button
+  font: inherit
+  text-transform: inherit
+  color: inherit
+  background: transparent
+  border: 0
+  padding: 0
+  cursor: pointer
+
+.navbar .dropdown-trigger .active
+  color: $primary
+
+.footer-separator
+  width: fit-content
+  max-width: 100%
+  background-color: $primary
+  -webkit-mask-position: center
+  mask-position: center
+  -webkit-mask-size: contain
+  mask-size: contain
+  -webkit-mask-repeat: no-repeat
+  mask-repeat: no-repeat
+
+  img
+    display: block
+    visibility: hidden
+
+@media screen and (min-width: 1024px)
+  .navbar.is-home .navbar-menu .navbar-start > .navbar-item
+    color: #fff
+
+    &:hover,
+    &:focus,
+    &:focus-within
+      color: $gold-on-dark !important
+
+    &:focus-visible,
+    .dropdown-trigger button:focus-visible
+      outline-color: $gold-on-dark !important
+
+    .dropdown-content a:focus-visible
+      outline-color: $primary !important
+
+  .navbar.is-home .navbar-brand a:focus-visible
+    outline-color: $gold-on-dark !important
+
+@media screen and (max-width: 1023px)
+  .navbar.is-home .navbar-menu .navbar-item
+    &:hover,
+    &:focus,
+    &:focus-within
+      color: $primary !important
+
+// Compact, unboxed mobile navigation toggle. Keep a 44px touch target.
+@media screen and (max-width: 1023px)
+  .navbar .navbar-brand button.navbar-burger
+    appearance: none
+    -webkit-appearance: none
+    width: 44px
+    height: 44px
+    min-width: 44px
+    flex: 0 0 44px
+    align-self: center
+    margin: 0 0 0 auto
+    padding: 0
+    border: 0
+    border-radius: 0
+    box-shadow: none
+    background: transparent !important
+    color: $body-color
+
+    display: flex
+    align-items: center
+    justify-content: center
+
+    .mobile-menu-icon
+      display: block
+      flex: 0 0 24px
+      width: 24px
+      height: 24px
+      stroke: currentColor
+      stroke-width: 1.6
+      stroke-linecap: round
+      stroke-linejoin: round
+
+    &:hover,
+    &:active,
+    &.is-active
+      color: $primary
+      background: transparent !important
+
+    &:focus-visible
+      outline: 2px solid $primary !important
+      outline-offset: 2px
+
+// Editorial CMS content only: keep large photographs within a readable frame.
+// Preserve natural proportions and leave the homepage and portfolio galleries alone.
+.article-media
+  img:not(.gatsby-resp-image-image)
+    display: block
+    width: auto
+    height: auto
+    max-width: 100%
+    max-height: 65vh
+    object-fit: contain
+    margin: 0 auto
+
+  img:not(.gatsby-resp-image-image),
+  .gatsby-resp-image-wrapper
+    max-width: 720px !important
+    max-width: unquote("min(100%, 720px)") !important
+
+  .gatsby-resp-image-wrapper
+    margin-left: auto
+    margin-right: auto
+
+  img[src=""]
+    display: none
+
+// Final presentation polish: scoped to interior content and gallery cards.
+.content p
+  line-height: 1.65
+
+.content h1.title
+  font-size: 1.65rem !important
+  margin-bottom: 1.5rem
+
+.article-media
+  overflow-wrap: break-word
+
+  a
+    text-decoration: underline
+    text-underline-offset: 3px
+
+.portfolio-photo-grid
+  display: grid
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  align-items: start
+  gap: 12px
+  margin: 1.5rem 0
+
+.portfolio-photo-tile
+  display: block
+  align-self: start
+  width: 100%
+  height: auto
+  min-width: 0
+  min-height: 0
+  padding: 0
+  margin: 0
+  border: 0
+  border-radius: 0
+  background: transparent !important
+  box-shadow: none !important
+  appearance: none
+  -webkit-appearance: none
+  cursor: zoom-in
+  line-height: 0
+
+  img
+    display: block
+    width: 100%
+    max-width: 100%
+    height: auto
+    margin: 0
+    padding: 0
+    border: 0
+    box-shadow: none
+    background: transparent
+    object-fit: contain !important
+    transition: opacity .2s ease
+
+  &:hover img
+    opacity: .88
+
+.blog .image-wrap
+  aspect-ratio: 3 / 2
+  overflow: hidden
+  border-radius: 5px
+
+  img
+    height: 100%
+    max-height: none
+    width: 100%
+    object-fit: cover
+
+.image-wrap:focus-within .overlay
+  opacity: .8
+
+.footer .social-icons .social-icon
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  width: 44px
+  height: 44px
+  margin: 0 .25rem
+  cursor: default
+
+@media screen and (max-width: 1023px)
+  .navbar .navbar-item .logo
+    position: static
+    margin: 0
+
+  .navbar .navbar-brand
+    width: 100%
+    align-items: center
+
+  .navbar .navbar-item.dropdown .dropdown-menu
+    position: relative
+    padding-top: 0
+
+  .portfolio-photo-grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+
+@media screen and (max-width: 600px)
+  .portfolio-photo-grid
+    grid-template-columns: 1fr
+
+  .blog .image-wrap .overlay
+    opacity: 1
+    top: auto
+    height: auto
+    padding: .65rem
+    background: rgba(0,0,0,.72)
+
+  .content h1.title
+    font-size: 1.4rem !important
+
+@media (prefers-reduced-motion: reduce)
+  *, *::before, *::after
+    animation-duration: .01ms !important
+    transition-duration: .01ms !important
+    scroll-behavior: auto !important
+
+.skip-link
+  position: absolute
+  left: 1rem
+  top: 1rem
+  z-index: 1000
+  transform: translateY(-200%)
+  background: #fff
+  color: $primary
+  padding: .75rem
+
+  &:focus
+    transform: translateY(0)
+
+// Repertoire is still ordinary CMS Markdown: its opening portrait sits beside the song lists.
+.content.repertoire-content
+  h2
+    color: $primary
+    font-size: 1.1rem !important
+    margin: 0 0 .55rem
+    padding-bottom: .4rem
+    border-bottom: 1px solid rgba($primary, .35)
+
+  ul
+    margin: 0 0 1.25rem 1.15rem
+    font-size: .9rem
+
+    li,
+    li + li
+      margin: .12rem 0
+      line-height: 1.45
+
+@media screen and (max-width: 768px)
+  .content.repertoire-content ul
+    font-size: .95rem
+
+    li,
+    li + li
+      margin: .15rem 0
+
+@media screen and (min-width: 769px)
+  .repertoire-content
+    display: grid
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr)
+    column-gap: 3rem
+    align-items: start
+    align-content: start
+    grid-auto-rows: min-content
+
+    > :first-child
+      grid-column: 1
+      grid-row: 1 / span 4
+      margin: 0
+
+      img
+        max-height: 65vh
+        width: auto
+        margin: 0 auto
+
+    > :not(:first-child)
+      grid-column: 2
+
+@media screen and (max-width: 768px)
+  .repertoire-content > :first-child
+    margin-bottom: 2rem
+
+  .content.repertoire-content h2
+    margin-top: .75rem
+
+// Homepage editorial section: preserve the existing photography and copy.
+.home-editorial
+  .landing-headline
+    font-size: 2.4rem
+    line-height: 1.3
+    margin: 0 auto 2rem
+
+  .home-header-paragraph
+    max-width: 720px
+    margin: 0 auto
+    text-align: center
+
+    .subtitle
+      line-height: 1.7
+
+  .home-explore
+    display: flex
+    justify-content: center
+    flex-wrap: wrap
+    gap: .75rem
+    margin-top: 1.75rem
+
+  .home-stories
+    margin-top: 3.5rem
+
+    h2
+      text-align: center
+      margin-bottom: 1.5rem
+
+    .blog .image-wrap .overlay
+      opacity: 1
+      top: auto
+      height: auto
+      padding: .65rem
+      background: rgba(0,0,0,.72)
+      transition: background .2s ease
+
+    .blog .image-wrap:hover .overlay
+      background: rgba(0,0,0,.88)
+
+@media screen and (max-width: 767px)
+  .home-editorial
+    padding-top: 2rem
+
+    .landing-headline
+      font-size: 2rem
+
+  .btn-scrolltop
+    right: .85rem
+    bottom: .85rem
+
+// Music biography: keep the CMS image and prose editable, with a balanced editorial layout.
+.biography-content
+  > p
+    margin-bottom: 1.15rem
+
+  > p:first-child
+    margin-top: 0
+
+    img
+      width: 100%
+      height: auto
+      max-height: 65vh
+      object-fit: contain
+
+@media screen and (min-width: 769px)
+  .biography-content
+    display: flow-root
+
+    > p:first-child
+      float: right
+      width: 43%
+      margin: 0 0 1.5rem 2.5rem
+
+    > :not(:first-child)
+      margin-right: calc(43% + 2.5rem)
+
+@media screen and (max-width: 768px)
+  .biography-content
+    display: flex
+    flex-direction: column
+
+    > p:first-child
+      order: 1
+      margin: 1rem 0 0
+
+// Archived video titles: non-interactive labels, with no external destinations.
+.music-videos-content
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: 1.5rem
+  align-items: start
+
+  > ul:first-child
+    grid-column: 1 / -1
+    display: grid
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+    gap: .75rem
+    list-style: none
+    margin: 0 0 .75rem
+    padding: 0
+
+    li
+      display: flex
+      align-items: center
+      justify-content: center
+      text-align: center
+      min-height: 64px
+      margin: 0
+      padding: .8rem 1rem
+      min-width: 0
+      border: 1px solid rgba($primary,.16)
+      border-radius: 6px
+      background: #faf9f6
+      color: $body-color
+      font-size: .95rem
+      line-height: 1.45
+
+  > p
+    margin: 0
+    min-width: 0
+
+    img
+      width: auto
+      height: auto
+      max-height: 55vh
+      object-fit: contain
+
+@media screen and (max-width: 768px)
+  .music-videos-content
+    grid-template-columns: 1fr
+
+    > ul:first-child
+      grid-template-columns: 1fr
+      gap: .5rem
+
+// Blog taxonomy: matching editorial cards and lightweight bronze tag links.
+.tag-results,
+.tag-index
+  min-height: 42vh
+  padding-bottom: 3rem
+
+.tag-navigation
+  display: flex
+  flex-wrap: wrap
+  gap: .75rem 1.5rem
+  margin-bottom: 1.75rem
+
+  a
+    color: $primary
+    font-size: .9rem
+    text-decoration: underline
+    text-underline-offset: 3px
+
+.tag-heading
+  margin-bottom: 1.75rem
+
+  h1.title
+    margin-bottom: .35rem
+
+  p
+    color: #666
+
+.tag-results .blog .image-wrap .overlay
+  opacity: 1
+  top: auto
+  height: auto
+  padding: .65rem
+  background: rgba(0,0,0,.72)
+
+.tag-results .blog .image-wrap:hover .overlay
+  background: rgba(0,0,0,.88)
+
+.content .tag-chips
+  gap: .65rem
+  margin: 0
+
+  li
+    margin: 0
+    padding: 0
+
+    a
+      display: inline-flex
+      align-items: center
+      gap: .65rem
+      min-height: 44px
+      padding: .5rem .85rem
+      color: $primary
+      border: 1px solid rgba($primary,.45)
+      border-radius: 3px
+
+      &:hover
+        color: #fff
+        background: $primary
+
+  .tag-count
+    font-size: .8em
+
+.post-tags
+  margin-top: 2.5rem
+  padding-top: 1.25rem
+  border-top: 1px solid rgba($primary,.25)
+
+@media screen and (max-width: 768px)
+  .tag-results,
+  .tag-index
+    padding-top: 1.5rem
+
+// Shared editorial layout for all blog articles; no changes to other pages.
+.blog-article
+  padding-top: 2.5rem
+  padding-bottom: 2rem
+
+  .blog-article-inner
+    max-width: 780px
+    width: 100%
+    margin: 0 auto
+    min-width: 0
+
+  .blog-article-navigation
+    margin-bottom: 1.75rem
+
+    a
+      color: $primary
+      font-size: .9rem
+      text-decoration: underline
+      text-underline-offset: 3px
+
+  .blog-article-header
+    padding-bottom: 1.25rem
+    margin-bottom: 1.75rem
+    border-bottom: 1px solid rgba($primary, .25)
+
+    h1.title
+      font-size: 2rem !important
+      line-height: 1.25 !important
+      margin: .55rem 0 .85rem
+
+    .blog-article-date
+      color: #666
+      font-size: .85rem
+
+    .blog-article-description
+      font-size: 1.05rem
+      line-height: 1.65
+      color: #555
+      white-space: pre-line
+      margin-bottom: 0
+
+  .blog-article-body
+    font-size: 1rem
+    line-height: 1.8
+    overflow-wrap: anywhere
+
+    p
+      line-height: 1.8
+      margin-bottom: 1.3rem
+
+    h1, h2
+      font-size: 1.35rem !important
+      line-height: 1.45 !important
+      margin: 2rem 0 1rem
+
+    h3, h4
+      font-size: 1.15rem !important
+      line-height: 1.45 !important
+
+    ul, ol
+      margin-top: .75rem
+      margin-bottom: 1.5rem
+
+    img:not(.gatsby-resp-image-image)
+      margin: 1.75rem auto
+      max-height: 65vh
+
+    .gatsby-resp-image-wrapper
+      margin-top: 1.75rem
+      margin-bottom: 1.75rem
+
+    blockquote
+      background: transparent
+      border-left: 2px solid $primary
+      padding: .5rem 1rem
+
+  .post-tags h2
+    font-size: 1rem !important
+    margin-bottom: .85rem
+
+  .blog-article-end
+    display: flex
+    justify-content: center
+    padding-top: 2rem
+
+@media screen and (max-width: 768px)
+  .blog-article
+    padding: 1.75rem 1.25rem
+
+    .blog-article-header h1.title
+      font-size: 1.6rem !important
+
+    .blog-article-body img:not(.gatsby-resp-image-image)
+      max-height: 60vh
+
+// Compact contact form: all original fields, with optional details clearly identified.
+.page-contact
+  .contact-form-column
+    width: 100%
+    max-width: 860px
+
+  .contact-form-header
+    margin-bottom: 2.25rem
+
+    h1.title
+      margin: 0 0 .4rem
+
+    .contact-form-note
+      color: #666
+      font-size: .9rem
+      line-height: 1.5
+      margin: 0
+
+  .contact-form-grid
+    display: grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    gap: 1.65rem 2rem
+    border: 0
+    padding: 0
+    margin: 0
+    min-width: 0
+
+    .field
+      min-width: 0
+      margin: 0
+
+    .contact-full-width
+      grid-column: 1 / -1
+
+    .label
+      font-size: .9rem
+
+    .radio-group
+      display: flex
+      flex-wrap: wrap
+      gap: .75rem 1rem
+
+      .radio
+        margin: 0
+
+    .textarea
+      min-height: 120px
+
+.content .tag-chips li
+  min-width: 0
+  max-width: 100%
+
+  a
+    max-width: 100%
+    overflow-wrap: anywhere
+
+@media screen and (max-width: 768px)
+  .page-contact .contact-form-grid
+    grid-template-columns: minmax(0, 1fr)
+    gap: 1.4rem
+
+// Final navigation polish: editorial dropdowns and touch-friendly navigation.
+.navbar .dropdown-trigger
+  width: 100%
+
+  button
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    gap: .35rem
+    min-height: 44px
+
+  .dropdown-chevron
+    flex: none
+    opacity: .7
+    transition: transform .18s ease
+
+.navbar .dropdown.is-active .dropdown-chevron
+  transform: rotate(180deg)
+
+.navbar .dropdown .dropdown-menu
+  visibility: hidden
+  pointer-events: none
+  transition: none
+
+.navbar .dropdown.is-active .dropdown-menu
+  visibility: visible
+  pointer-events: auto
+
+.navbar .dropdown .dropdown-content
+  background: #fff
+  padding: .45rem
+  border-radius: 6px
+  border: 1px solid rgba($primary,.16)
+  box-shadow: 0 10px 28px rgba(43,37,35,.10)
+  list-style: none
+
+  li
+    margin: 0
+    padding: 0
+
+  li + li
+    margin-top: 2px
+
+  a.dropdown-item
+    display: block
+    padding: .65rem .85rem
+    border-radius: 3px
+    font-size: .88rem
+    font-weight: 400
+    letter-spacing: .01em
+    line-height: 1.5
+    color: $body-color
+    text-transform: none
+    white-space: normal
+    text-align: left
+    transition: background .18s ease, color .18s ease
+
+    // The current page uses text emphasis; only interaction adds a background.
+    &.active
+      color: $primary
+      font-weight: 500
+      background: transparent
+      box-shadow: none
+
+    &:hover,
+    &:focus-visible
+      background: #f7f3eb
+      color: $bronze-dark
+
+    &:focus-visible
+      outline-offset: -2px
+
+@media screen and (min-width: 1024px)
+  .navbar .navbar-item.dropdown
+    position: relative
+
+    .dropdown-menu
+      top: 100%
+      left: 0
+      min-width: 11rem
+      padding-top: .35rem
+
+  .navbar.is-home .dropdown-trigger .active
+    color: $gold-on-dark
+
+@media screen and (min-width: 1024px) and (max-width: 1199px)
+  .navbar .navbar-menu .navbar-item
+    margin: 0 4px
+    font-size: .95rem
+
+@media screen and (max-width: 1023px)
+  .navbar .container
+    width: 100%
+
+  .navbar .navbar-brand .logo
+    width: 120px
+    max-height: 52px !important
+    margin: 0
+    left: auto
+
+  // One consistent row geometry for links and dropdown buttons.
+  .navbar .navbar-menu
+    display: none
+    width: 100%
+    margin: 0
+    padding: 0
+    height: auto
+    opacity: 1
+    transition: none
+    background: #fff
+
+    &.is-active
+      display: block
+      padding: .25rem 0 .75rem
+
+    .navbar-start
+      display: flex
+      flex-direction: column
+      align-items: stretch
+      width: 100%
+      height: auto
+      opacity: 1
+      gap: 0
+      margin: 0
+
+      > .navbar-item
+        flex: none
+        width: 100%
+        max-width: none
+        margin: 0
+        padding: 0
+        border: 0
+        font-size: 1rem
+        line-height: 1.4
+        text-align: center
+
+      > a.navbar-item,
+      > .navbar-item > .dropdown-trigger > button
+        display: flex
+        align-items: center
+        justify-content: center
+        width: 100%
+        min-height: 44px
+        margin: 0
+        padding: .55rem 2rem
+        border: 0
+        color: $body-color !important
+        font-size: 1rem
+        line-height: 1.4
+        box-sizing: border-box
+        text-decoration: none
+
+      > a.navbar-item.active,
+      > a.navbar-item:hover,
+      > a.navbar-item:focus-visible,
+      > .navbar-item > .dropdown-trigger > button:hover,
+      > .navbar-item > .dropdown-trigger > button:focus-visible
+        color: $primary !important
+
+      > .navbar-item.dropdown
+        display: block
+
+        .dropdown-trigger
+          width: 100%
+
+          button
+            position: relative
+
+          .dropdown-chevron
+            position: absolute
+            right: 1rem
+            top: calc(50% - 6px)
+
+        .dropdown-menu
+          display: none
+          position: static
+          width: 100%
+          min-width: 0
+          padding: 0
+          margin: 0
+
+        &.is-active .dropdown-menu
+          display: block
+
+        .dropdown-content
+          max-width: 320px
+          margin: .15rem auto .5rem
+          padding: .25rem
+          border: 0
+          box-shadow: none
+          background: #faf9f6
+
+          a.dropdown-item
+            display: flex
+            align-items: center
+            justify-content: center
+            text-align: center
+            padding: .6rem .85rem
+            min-height: 44px
+
+  .header-carousel
+    min-height: auto
+
+  .page-contact .contact-form-grid
+    .input,
+    .textarea
+      font-size: 16px
+
+@media screen and (max-width: 480px)
+  .home-editorial .home-explore .btn
+    width: 100%
+
+  .btn-scrolltop
+    bottom: calc(.85rem + env(safe-area-inset-bottom, 0px))
+
+// Contact radio controls: use the native, keyboard-accessible circle and gold accent.
+// Keep the control and text on the same centre line, without legacy pseudo-elements.
+.page-contact .contact-form-grid .radio-group
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: .25rem 1.5rem
+  margin-top: .35rem
+
+  .radio
+    display: flex
+    align-items: center
+    gap: .55rem
+    position: relative
+    min-height: 44px
+    min-width: 0
+    margin: 0
+    padding: 0
+    line-height: 1.4
+    cursor: pointer
+
+    input[type="radio"]
+      position: static
+      left: auto
+      appearance: auto
+      -webkit-appearance: radio
+      accent-color: $primary
+      width: 18px
+      height: 18px
+      min-width: 18px
+      flex: 0 0 18px
+      margin: 0
+      padding: 0
+      border: 0
+      border-radius: 50%
+      box-shadow: none
+      cursor: pointer
+
+      &:focus-visible
+        outline: 2px solid $primary !important
+        outline-offset: 3px
+
+      + span
+        display: block
+        min-width: 0
+        padding: 0
+        line-height: 1.4
+        color: #555
+        overflow-wrap: break-word
+
+        &::before,
+        &::after
+          display: none
+          content: none
+
+@media screen and (max-width: 768px)
+  .page-contact .contact-form-grid .radio-group
+    display: grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    gap: 0 .75rem
+
+    .radio
+      font-size: .95rem
+
+@media screen and (max-width: 360px)
+  .page-contact .contact-form-grid .radio-group
+    grid-template-columns: minmax(0, 1fr)
+
+.page-contact .required-mark
+  color: #a64b46
+  font-weight: 600
+
+// Editorial layouts for these two CMS articles only.
+.blog-article.wedding-story,
+.blog-article.eco-story
+  .blog-article-inner
+    max-width: 960px
+
+  .blog-article-header
+    max-width: 780px
+
+.blog-article.wedding-story
+  .wedding-testimonial
+    border-left: 2px solid $primary
+    padding: .8rem 1rem
+    background: #faf9f6
+    font-style: italic
+    margin: 0
+
+  .blog-article-body
+    > h2
+      color: $bronze-dark
+
+    > ul
+      margin: 0 0 1rem
+      padding: 0
+      list-style: none
+
+      li
+        padding: .65rem 0
+        margin: 0
+        border-bottom: 1px solid rgba($primary,.16)
+
+      strong
+        display: block
+        color: $bronze-dark
+        font-size: .78rem
+        letter-spacing: .04em
+
+    > p:last-child img
+      max-height: 65vh
+      width: auto
+      margin: 0 auto
+
+.blog-article.eco-story .blog-article-body
+  display: flow-root
+
+  > p:nth-child(2) img
+    margin: 0 auto
+    max-height: 65vh
+
+  > h2
+    clear: both
+    padding: .85rem 0 .85rem 1rem
+    border-left: 2px solid $primary
+    color: $bronze-dark
+    font-weight: 400 !important
+
+@media screen and (min-width: 769px)
+  .blog-article.wedding-story .blog-article-body
+    display: grid
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
+    column-gap: 2.5rem
+    align-items: start
+
+    > *
+      grid-column: 1 / -1
+
+    > p:not(:last-child)
+      max-width: 780px
+
+    > h2 + ul
+      grid-column: 1
+
+    > ul + p:last-child
+      grid-column: 2
+      margin: 0
+
+  .blog-article.eco-story .blog-article-body
+    > p:nth-child(2)
+      float: right
+      width: 36%
+      margin: .25rem 0 1.25rem 2rem
+
+      img
+        width: 100%
+        height: auto
+
+    > h2
+      margin-top: 2rem
+
+@media screen and (max-width: 768px)
+  .blog-article.eco-story .blog-article-body > p:nth-child(2)
+    margin: 1.25rem auto
+
+  .blog-article.wedding-story .blog-article-body > ul + p:last-child
+    margin-top: 1.5rem
+
+  .page-contact .contact-form-header
+    margin-bottom: 1.75rem
+
+// Keep browsing immediate and use small interaction cues rather than route animations.
+.portfolio-return
+  margin-bottom: 1.25rem
+
+  a
+    color: $primary
+    font-size: .9rem
+    text-decoration: underline
+    text-underline-offset: 3px
+
+.blog .image-wrap .overlay
+  opacity: 1
+  top: auto
+  bottom: 0
+  height: auto
+  padding: .65rem .85rem
+  background: rgba(0,0,0,.72)
+  border-radius: 0 0 5px 5px
+
+.blog .image-wrap:hover .overlay,
+.blog .image-wrap:focus-within .overlay
+  background: rgba(0,0,0,.88)
+
+.blog .image-wrap
+  background: #f7f5f0
+
+  &:focus-visible
+    outline-offset: 3px
+
+#main-content:focus
+  outline: none
+
+// Keep the compact mobile header in normal flow and visible while scrolling.
+@media screen and (max-width: 1023px)
+  .navbar,
+  .navbar.is-home
+    position: sticky !important
+    top: 0
+    z-index: 35
+    background: #fff !important
+    box-shadow: 0 1px 0 rgba($primary,.12)
+
+  .navbar .navbar-brand
+    min-height: 68px
+
+  .navbar .navbar-menu.is-active
+    max-height: calc(100vh - 80px)
+    max-height: calc(100dvh - 80px)
+    overflow-y: auto
+    overscroll-behavior-y: contain
+
+  html
+    scroll-padding-top: 85px
+
+  #main-content
+    scroll-margin-top: 75px
+
+// Shared editorial cards for blog and portfolio listings: preserve intentional
+// photographic framing and keep titles outside the images.
+.editorial-card-grid
+  display: grid
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  gap: 2rem 1.5rem
+  margin: 0 0 2rem
+
+.editorial-card
+  min-width: 0
+
+.editorial-card-link
+  display: block
+  height: 100%
+  color: $body-color
+  text-decoration: none
+
+  &:hover,
+  &:focus-visible
+    color: $bronze-dark
+
+  &:hover .editorial-card-title,
+  &:focus-visible .editorial-card-title
+    color: $bronze-dark
+
+.editorial-card-media
+  display: flex
+  align-items: center
+  justify-content: center
+  aspect-ratio: 3 / 2
+  background: #fff
+  overflow: hidden
+
+  > img,
+  > .gatsby-image-wrapper
+    display: block
+    width: 100%
+    height: 100%
+    min-width: 0
+
+  img
+    object-fit: contain !important
+    object-position: center center
+    border-radius: 0 !important
+
+.editorial-card-grid .editorial-card-title
+  font-size: .95rem !important
+  font-weight: 500 !important
+  line-height: 1.5 !important
+  text-align: center
+  margin: .85rem 0 0
+  padding: 0 .25rem .7rem
+  border-bottom: 1px solid rgba($primary,.18)
+  color: $body-color
+  transition: color .18s ease
+
+@media screen and (max-width: 1023px)
+  .editorial-card-grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+
+@media screen and (max-width: 600px)
+  .editorial-card-grid
+    grid-template-columns: minmax(0, 1fr)
+    gap: 1.5rem
+
+// Samo Moment: editorial opening, music collections, and an uncropped closing triptych.
+.blog-article.samo-moment-story
+  .blog-article-inner
+    max-width: 960px
+
+  .blog-article-header
+    max-width: 780px
+
+  .blog-article-description
+    max-width: 65ch
+
+  .story-photo-essay
+    display: flow-root
+
+    > p
+      margin-bottom: 1.15rem
+
+    > p:first-child
+      margin: 0 0 1.5rem
+
+      a
+        display: block
+
+      img
+        display: block
+        width: 100%
+        height: auto
+        max-height: none
+        margin: 0
+
+    > blockquote
+      overflow: hidden
+      margin: 1.25rem 0
+      padding: .65rem 1rem
+      color: #555
+      font-style: italic
+
+      p:last-child
+        margin-bottom: 0
+
+    > h2
+      clear: both
+      color: $bronze-dark
+      font-weight: 500 !important
+      margin: 1.85rem 0 .75rem
+
+    > ul
+      display: grid
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+      gap: .55rem 1rem
+      margin: 0 0 1.75rem
+      padding: 0
+      list-style: none
+
+      li
+        min-width: 0
+        margin: 0
+        padding: .65rem .8rem
+        background: #faf9f6
+        border-bottom: 1px solid rgba($primary,.18)
+        font-size: .9rem
+        line-height: 1.55
+
+        a
+          color: $bronze-dark
+          text-decoration: none
+
+          &::before
+            content: "▶"
+            font-size: .75em
+            margin-right: .55rem
+            color: $primary
+
+          &:hover,
+          &:focus-visible
+            text-decoration: underline
+
+        strong
+          font-weight: 500
+
+    > p:last-child
+      display: grid
+      grid-template-columns: repeat(3, minmax(0, 1fr))
+      align-items: start
+      gap: .75rem
+      margin: 1.5rem 0 0
+
+      > img
+        display: block
+        width: 100%
+        height: auto
+        max-height: none
+        margin: 0
+        object-fit: contain
+
+@media screen and (min-width: 769px)
+  .blog-article.samo-moment-story .story-photo-essay
+    > p:first-child
+      float: right
+      width: 43%
+      margin: .25rem 0 1.25rem 2rem
+
+    > h2
+      max-width: 780px
+
+@media screen and (max-width: 600px)
+  .blog-article.samo-moment-story .story-photo-essay
+    > ul,
+    > p:last-child
+      grid-template-columns: minmax(0, 1fr)
+
+.archived-video-note
+  color: #666
+  font-size: .9rem
+  margin-bottom: 1.25rem

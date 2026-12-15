@@ -14,12 +14,6 @@ module.exports = {
     'gatsby-plugin-react-helmet',
     'gatsby-plugin-sass',
     'gatsby-plugin-transition-link',
-    {
-      resolve: 'gatsby-plugin-google-analytics',
-      options: {
-        trackingId: process.env.GOOGLE_ANALYTICS_TRACKING_ID || "none",
-      }
-    },
     /* {
       // keep as first gatsby-source-filesystem plugin for gatsby image support
       resolve: 'gatsby-source-filesystem',
@@ -74,7 +68,7 @@ module.exports = {
       resolve: 'gatsby-plugin-web-font-loader',
       options: {
         google: {
-          families: ['Raleway','Poppins', 'Sacramento']
+          families: ['Poppins', 'Sacramento']
         }
       }
     },
@@ -86,7 +80,7 @@ module.exports = {
     },
     {
       resolve: 'gatsby-plugin-exclude',
-      options: { paths: ['/products/'] },
+      options: { paths: ['/products/', '/gallery/', '/contact/examples/', '/contact/file-upload/'] },
     },
     {
       resolve: 'gatsby-plugin-purgecss', // purges all unused/unreferenced css rules

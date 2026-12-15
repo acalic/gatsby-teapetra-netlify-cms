@@ -5,3 +5,51 @@
 [build.environment]
   YARN_VERSION = "1.9.4"
   YARN_FLAGS = "--no-ignore-optional"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Archived demo: prevent native form submission even without the React handler.
+[[headers]]
+  for = "/contact"
+  [headers.values]
+    Content-Security-Policy = "form-action 'none'"
+
+[[headers]]
+  for = "/contact/*"
+  [headers.values]
+    Content-Security-Policy = "form-action 'none'"
+
+# Retire Gatsby starter demonstration routes without leaving dead links.
+[[redirects]]
+  from = "/gallery"
+  to = "/portfolio/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact/examples"
+  to = "/contact/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact/file-upload"
+  to = "/contact/"
+  status = 301
+  force = true
+
+# Legacy combined hashtag routes now lead to the corrected tag directory.
+[[redirects]]
+  from = "/tags/ecofriendly-sustainablewedding-sustainableevent/*"
+  to = "/tags/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tags/wedding-weddingmusic-trio/*"
+  to = "/tags/"
+  status = 301
+  force = true

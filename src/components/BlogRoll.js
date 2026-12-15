@@ -1,40 +1,20 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import { graphql, StaticQuery } from 'gatsby'
-import PreviewCompatibleImage from './PreviewCompatibleImage'
-import AniLink from "gatsby-plugin-transition-link/AniLink";
+import EditorialCard from './EditorialCard'
 
-class BlogRoll extends React.Component {
+export class BlogRoll extends React.Component {
   render() {
-    const { data } = this.props
+    const { data, limit } = this.props
     const { edges: posts } = data.allMarkdownRemark
 
     //console.log("edges:"+JSON.stringify(posts[0].node.frontmatter));
 
     return (
-      <div className="blog columns is-multiline">
+      <div className="editorial-card-grid">
         {posts &&
-          posts.map(({ node: post }) => (
-            <article
-              className={"is-parent column is-4 " + (post.frontmatter.postvisible ? '' : 'hidden')}
-              key={post.id}
-            >
-              <AniLink 
-                fade 
-                to={post.fields.slug}
-                className="image-wrap"
-              >
-                <PreviewCompatibleImage
-                  imageInfo={{
-                    image: post.frontmatter.featuredimage,
-                    alt: `featured image thumbnail for post ${
-                      post.title
-                    }`,
-                  }}
-                />
-                <div className="overlay">{post.frontmatter.title}</div>
-              </AniLink>
-            </article>
+          posts.filter(({ node }) => node.frontmatter.postvisible).slice(0, limit).map(({ node: post }) => (
+            <EditorialCard key={post.id} post={post} />
           ))}
       </div>
     )
@@ -42,6 +22,7 @@ class BlogRoll extends React.Component {
 }
 
 BlogRoll.propTypes = {
+  limit: PropTypes.number,
   data: PropTypes.shape({
     allMarkdownRemark: PropTypes.shape({
       edges: PropTypes.array,
@@ -49,7 +30,7 @@ BlogRoll.propTypes = {
   }),
 }
 
-export default () => (
+export default props => (
   <StaticQuery
     query={graphql`
       query BlogRollQuery {
@@ -76,6 +57,6 @@ export default () => (
         }
       }
     `}
-    render={(data, count) => <BlogRoll data={data} count={count} />}
+    render={(data, count) => <BlogRoll {...props} data={data} count={count} />}
   />
 )

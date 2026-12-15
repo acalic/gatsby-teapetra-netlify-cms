@@ -1,8 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { graphql, StaticQuery } from 'gatsby'
-import PreviewCompatibleImage from '../components/PreviewCompatibleImage'
-import AniLink from "gatsby-plugin-transition-link/AniLink";
+import { Link, graphql, StaticQuery } from 'gatsby'
+import EditorialCard from '../components/EditorialCard'
 
 export const PortfolioGallery = ({ data, props }) => {
 
@@ -23,27 +22,21 @@ export const PortfolioGallery = ({ data, props }) => {
     return filtered;
   }, []);
 
+  if (reduced.length === 0) {
+    return (
+      <div className="has-text-centered" style={{ padding: '4rem 1rem' }}>
+        <h1>More stories to come</h1>
+        <p>There are no published galleries in this category yet.</p>
+        <Link to="/portfolio/" className="btn">VIEW PORTFOLIO</Link>
+      </div>
+    )
+  }
+
   return (
-    <div className="blog columns is-multiline">
+    <div className="editorial-card-grid">
       {reduced &&
         reduced.map(({ node: post }) => (
-          <article className="is-parent column is-4" key={post.id}>
-            <AniLink 
-              fade 
-              to={post.fields.slug}
-              className="image-wrap"
-            >
-              <PreviewCompatibleImage
-                imageInfo={{
-                  image: post.frontmatter.featuredimage,
-                  alt: `featured image thumbnail for post ${
-                    post.title
-                  }`,
-                }}
-              />
-              <div className="overlay">{post.frontmatter.title}</div>
-            </AniLink>
-          </article>
+          <EditorialCard key={post.id} post={post} showTitle={false} />
         ))}
     </div>
   )
@@ -57,13 +50,13 @@ PortfolioGallery.propTypes = {
   }),
 }
 
-export default (props, $gal) => (
+export default props => (
   <StaticQuery
     query={graphql`
-      query PortfolioGallery($gal: String) {
+      query PortfolioGallery {
         allMarkdownRemark(
           sort: { order: DESC, fields: [frontmatter___date] }
-          filter: {frontmatter: {templateKey: {eq: "portfolio-post"}}, fields: {slug:{regex: $gal}}}
+          filter: {frontmatter: {templateKey: {eq: "portfolio-post"}}}
         ) {
           edges {
             node {
@@ -82,6 +75,6 @@ export default (props, $gal) => (
         }
       }
     `}
-    render={(data, count) => <PortfolioGallery data={data} count={count} props={props} $gal={props.galleryName}/>}
+    render={data => <PortfolioGallery data={data} props={props} />}
   />
 )

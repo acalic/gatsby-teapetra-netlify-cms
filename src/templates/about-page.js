@@ -5,7 +5,6 @@ import Layout from '../components/Layout'
 //import Header from '../components/Header'
 import Content, { HTMLContent } from '../components/Content'
 import PreviewCompatibleImage from '../components/PreviewCompatibleImage'
-import ScrollAnimation from 'react-animate-on-scroll';
 
 export const AboutPageTemplate = ({ title, mainimage, content, contentComponent }) => {
   const PageContent = contentComponent || Content
@@ -20,19 +19,19 @@ export const AboutPageTemplate = ({ title, mainimage, content, contentComponent 
                 {title}
               </h1>
               <div className="page-about-content">
-                <ScrollAnimation animateIn="slideInLeft">
+
                   <div className="about-img-container">
                     <PreviewCompatibleImage
                       imageInfo={{
                         image: mainimage,
+                        sizes: '(max-width: 767px) 90vw, 360px',
                         alt: `tea petra about me image`,
                       }}
                     />
                   </div>
-                </ScrollAnimation>
-                <ScrollAnimation animateIn="slideInRight">
+
                   <PageContent className="content" content={content} />
-                </ScrollAnimation>
+
               </div>
             </div>
           </div>

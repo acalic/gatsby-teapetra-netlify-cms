@@ -1,8 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import { graphql, StaticQuery } from 'gatsby'
-import PreviewCompatibleImage from './PreviewCompatibleImage'
-import AniLink from "gatsby-plugin-transition-link/AniLink";
+import EditorialCard from './EditorialCard'
 
 class PortfolioRoll extends React.Component {
   render() {
@@ -13,26 +12,10 @@ class PortfolioRoll extends React.Component {
     //console.log(posts)
 
     return (
-      <div className="blog columns is-multiline">
+      <div className="editorial-card-grid">
         {posts &&
           posts.map(({ node: post }) => (
-            <article className="is-parent column is-4" key={post.id}>
-              <AniLink 
-                fade 
-                to={post.fields.slug}
-                className="image-wrap"
-              >
-                <PreviewCompatibleImage
-                  imageInfo={{
-                    image: post.frontmatter.featuredimage,
-                    alt: `featured image thumbnail for post ${
-                      post.title
-                    }`,
-                  }}
-                />
-                <div className="overlay">{post.frontmatter.title}</div>
-              </AniLink>
-            </article>
+            <EditorialCard key={post.id} post={post} showTitle={false} />
           ))}
       </div>
     )

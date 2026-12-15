@@ -1,8 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { graphql } from 'gatsby'
+import { Link, graphql } from 'gatsby'
 
-import AniLink from "gatsby-plugin-transition-link/AniLink";
 
 import Layout from '../components/Layout'
 import BlogRoll from '../components/BlogRoll'
@@ -10,7 +9,51 @@ import BlogRoll from '../components/BlogRoll'
 import ImageGallery from 'react-image-gallery';
 import './index-page.scss';
 
-import ScrollAnimation from 'react-animate-on-scroll';
+
+const cloudinaryUpload = 'https://res.cloudinary.com/teapetradotcom/image/upload/'
+const heroWidths = [480, 640, 768, 1024, 1280, 1600, 1920, 2560]
+
+export const buildCarouselImages = (carousel = {}) =>
+  ['image1', 'image2', 'image3'].map((key, index) => {
+    const source = (carousel || {})[key]
+    if (typeof source !== 'string' || !source) return null
+
+    const item = { original: source, originalAlt: '', primary: index === 0 }
+    // CMS currently stores versioned original URLs. Avoid stacking transformations.
+    if (!source.startsWith(cloudinaryUpload) ||
+        !/^v\d+\//.test(source.slice(cloudinaryUpload.length))) return item
+
+    const resized = width =>
+      source.replace(cloudinaryUpload, cloudinaryUpload + 'c_limit,w_' + width + ',f_auto,q_auto:good/')
+    return {
+      ...item,
+      original: resized(1920),
+      fallback: source,
+      srcSet: heroWidths.map(width => resized(width) + ' ' + width + 'w').join(', '),
+      sizes: '100vw',
+    }
+  }).filter(Boolean)
+
+const renderHeroImage = item => (
+  <div className="image-gallery-image">
+    <img
+      src={item.original}
+      srcSet={item.srcSet}
+      sizes={item.sizes}
+      alt={item.originalAlt}
+      loading={item.primary ? 'eager' : 'lazy'}
+      fetchpriority={item.primary ? 'high' : 'low'}
+      onError={event => {
+        const image = event.currentTarget
+        if (item.fallback && image.getAttribute('src') !== item.fallback) {
+          image.removeAttribute('srcset')
+          image.removeAttribute('sizes')
+          image.src = item.fallback
+        }
+      }}
+    />
+  </div>
+)
 
 export const IndexPageTemplate = ({
   textColorWhite,
@@ -21,8 +64,7 @@ export const IndexPageTemplate = ({
   mainpitch,
   description,
   intro,
-  mainCarousel,
-  mainCarouselFormated
+  mainCarousel
 }) => (
   <div>
     {/* <div
@@ -75,33 +117,34 @@ export const IndexPageTemplate = ({
     </div> */}
     <div className="header-carousel margin-top-0">
       <ImageGallery
-        items={mainCarouselFormated}
+        items={buildCarouselImages(mainCarousel)}
+        renderItem={renderHeroImage}
         showThumbnails={false}
         showPlayButton={false}
         showFullscreenButton={false}
         useBrowserFullscreen={false}
       />
     </div>
-    <section className="section section--gradient">
+    <section className="section section--gradient home-editorial">
       <div className="container">
         <div className="columns">
           <div className="column is-10 is-offset-1">
             <div className="content">
 
-              <ScrollAnimation animateIn="slideInUp">
                 <div className="landing-headline">
                   Sweetheart, <br/>
                   Let's pour <br/>
                   tangible MAGIC <br/>
                 </div>
-              </ScrollAnimation >
 
-              <ScrollAnimation animateIn="slideInUp">
                 <div className="home-header-paragraph">
                   <h1 className="title">{title}</h1>
                   <p className="subtitle">{description}</p>
+                  <div className="home-explore">
+                    <Link to="/portfolio/" className="btn">EXPLORE PORTFOLIO</Link>
+                    <Link to="/musica/biography/" className="btn">EXPLORE MUSICA</Link>
+                  </div>
                 </div>
-              </ScrollAnimation >
 
               {/* <div className="columns">
                 <div className="column is-12">
@@ -120,23 +163,20 @@ export const IndexPageTemplate = ({
                 </div>
               </div> */}
 
-              <ScrollAnimation animateIn="fadeIn">
-                <div className="is-12 has-margin-top-3">
-                  <h3 className="has-text-weight-semibold">
+                <div className="is-12 has-margin-top-3 home-stories">
+                  <h2 className="has-text-weight-semibold">
                     Latest stories
-                  </h3>
-                  <BlogRoll />
+                  </h2>
+                  <BlogRoll limit={3} />
                   <div className="is-12 has-text-centered">
-                    <AniLink 
-                      fade 
+                    <Link 
                       to={"/blog"}
                       className="btn"
                     >
-                      READ MORE
-                    </AniLink>
+                      VIEW ALL STORIES
+                    </Link>
                   </div>
                 </div>
-              </ScrollAnimation >
 
             </div>
           </div>
@@ -159,28 +199,12 @@ IndexPageTemplate.propTypes = {
 const IndexPage = ({ data }) => {
   const { frontmatter } = data.markdownRemark
 
-  const images = [
-    {
-      original: frontmatter.mainCarousel.image1,
-      thumbnail: '',
-    },
-    {
-      original: frontmatter.mainCarousel.image2,
-      thumbnail: ''
-    },
-    {
-      original: frontmatter.mainCarousel.image3,
-      thumbnail: ''
-    }
-  ]
-
   return (
     <Layout isHome>
       <IndexPageTemplate
         title={frontmatter.title}
         description={frontmatter.description}
         mainCarousel={frontmatter.mainCarousel}
-        mainCarouselFormated={images}
       />
     </Layout>
   )

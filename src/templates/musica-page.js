@@ -5,10 +5,16 @@ import Layout from '../components/Layout'
 //import Header from '../components/Header'
 import Content, { HTMLContent } from '../components/Content'
 //import PreviewCompatibleImage from '../components/PreviewCompatibleImage'
-import ScrollAnimation from 'react-animate-on-scroll';
 
-export const MusicaPageTemplate = ({ title, content, contentComponent }) => {
+export const MusicaPageTemplate = ({ title, content, contentComponent, isRepertoire = false, isBiography = false, isVideos = false }) => {
   const PageContent = contentComponent || Content
+  const videosPage = isVideos || /^videos$/i.test(title || '')
+  const contentClasses = [
+    "content article-media",
+    (isRepertoire || /^repertoar$/i.test(title || "")) && "repertoire-content",
+    (isBiography || /^(bio|biography)$/i.test(title || "")) && "biography-content",
+    videosPage && "music-videos-content",
+  ].filter(Boolean).join(" ")
 
   return (
     <section className="section section--gradient page-musica">
@@ -20,9 +26,10 @@ export const MusicaPageTemplate = ({ title, content, contentComponent }) => {
                 {title}
               </h1>
               <div className="page-musica-content">
-                <ScrollAnimation animateIn="slideInUp">
-                  <PageContent className="content" content={content} />
-                </ScrollAnimation>
+
+                  {videosPage && <p className="archived-video-note">Video links are unavailable in this archived portfolio demo.</p>}
+                  <PageContent className={contentClasses} content={content} />
+
               </div>
             </div>
           </div>
@@ -36,6 +43,9 @@ MusicaPageTemplate.propTypes = {
   title: PropTypes.string,
   content: PropTypes.string,
   contentComponent: PropTypes.func,
+  isRepertoire: PropTypes.bool,
+  isBiography: PropTypes.bool,
+  isVideos: PropTypes.bool,
 }
 
 const MusicaPage = ({ data }) => {
@@ -50,6 +60,9 @@ const MusicaPage = ({ data }) => {
       <MusicaPageTemplate
         contentComponent={HTMLContent}
         title={post.frontmatter.title}
+        isRepertoire={/^\/musica\/prices\/?$/.test(post.fields.slug)}
+        isBiography={/^\/musica\/biography\/?$/.test(post.fields.slug)}
+        isVideos={/^\/musica\/videos\/?$/.test(post.fields.slug)}
         content={post.html}
       />
     </Layout>
@@ -66,6 +79,7 @@ export const musicaPageQuery = graphql`
   query MusicaPage($id: String!) {
     markdownRemark(id: { eq: $id }) {
       html
+      fields { slug }
       frontmatter {
         title
       }
