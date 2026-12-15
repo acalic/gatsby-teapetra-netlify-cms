@@ -628,35 +628,6 @@ label.radio label
   .section 
     padding: 0.5rem 1.5rem
   
-  .navbar-menu
-    height: 0
-    opacity: 0
-    padding: 0
-    background-color: transparent
-    display: block
-
-    .navbar-item
-      display: none
-
-    &.is-active
-      padding: 0.5rem 0
-
-    &.is-active,
-    &.is-active .navbar-start
-      height: 100%
-      opacity: 1
-
-      .navbar-item
-        display: block
-
-  .navbar-start
-    height: 0
-    opacity: 0
-      
-  .navbar a.navbar-item.active
-    max-width: 120px !important
-    margin: 0 auto
-    
   .is-home
     position: relative !important
 
@@ -1552,37 +1523,105 @@ button.button.is-link
     margin: 0
     left: auto
 
-  .navbar .navbar-menu:not(.is-active)
+  // One consistent row geometry for links and dropdown buttons.
+  .navbar .navbar-menu
     display: none
-
-  .navbar .navbar-menu.is-active
+    width: 100%
+    margin: 0
+    padding: 0
     height: auto
-    padding-bottom: .75rem
+    opacity: 1
+    transition: none
+    background: #fff
+
+    &.is-active
+      display: block
+      padding: .25rem 0 .75rem
 
     .navbar-start
+      display: flex
+      flex-direction: column
+      align-items: stretch
+      width: 100%
       height: auto
-
-    .navbar-item
-      min-height: 44px
+      opacity: 1
+      gap: 0
       margin: 0
-      padding: .35rem .75rem
-      font-size: 1rem
 
-  .navbar .dropdown .dropdown-menu
-    min-width: 0
-    padding: 0
+      > .navbar-item
+        flex: none
+        width: 100%
+        max-width: none
+        margin: 0
+        padding: 0
+        border: 0
+        font-size: 1rem
+        line-height: 1.4
+        text-align: center
 
-  .navbar .dropdown .dropdown-content
-    max-width: 320px
-    margin: .25rem auto .5rem
-    padding: .25rem
-    border: 0
-    box-shadow: none
-    background: #faf9f6
+      > a.navbar-item,
+      > .navbar-item > .dropdown-trigger > button
+        display: flex
+        align-items: center
+        justify-content: center
+        width: 100%
+        min-height: 44px
+        margin: 0
+        padding: .55rem 2rem
+        border: 0
+        color: $body-color !important
+        font-size: 1rem
+        line-height: 1.4
+        box-sizing: border-box
+        text-decoration: none
 
-    a.dropdown-item
-      padding: .7rem .85rem
-      min-height: 44px
+      > a.navbar-item.active,
+      > a.navbar-item:hover,
+      > a.navbar-item:focus-visible,
+      > .navbar-item > .dropdown-trigger > button:hover,
+      > .navbar-item > .dropdown-trigger > button:focus-visible
+        color: $primary !important
+
+      > .navbar-item.dropdown
+        display: block
+
+        .dropdown-trigger
+          width: 100%
+
+          button
+            position: relative
+
+          .dropdown-chevron
+            position: absolute
+            right: 1rem
+            top: calc(50% - 6px)
+
+        .dropdown-menu
+          display: none
+          position: static
+          width: 100%
+          min-width: 0
+          padding: 0
+          margin: 0
+
+        &.is-active .dropdown-menu
+          display: block
+
+        .dropdown-content
+          max-width: 320px
+          margin: .15rem auto .5rem
+          padding: .25rem
+          border: 0
+          box-shadow: none
+          background: #faf9f6
+
+          a.dropdown-item
+            display: flex
+            align-items: center
+            justify-content: center
+            text-align: center
+            padding: .6rem .85rem
+            min-height: 44px
 
   .header-carousel
     min-height: auto
