@@ -23,10 +23,11 @@ export const BlogPostTemplate = ({
   const canonicalTags = normalizeTags(tags)
   const isWeddingStory = weddingStory || /^martina & stipe$/i.test(title || '')
   const isEcoStory = ecoStory || /^eco friendly$/i.test(title || '')
+  const isPhotoEssay = editorialGallery || /^samo moment$/i.test(title || '')
   const hasDescription = description && description.trim() && !/^\*+$/.test(description.trim())
 
   return (
-    <section className={"section blog-article" + (isWeddingStory ? " wedding-story" : "") + (isEcoStory ? " eco-story" : "")}>
+    <section className={"section blog-article" + (isWeddingStory ? " wedding-story" : "") + (isEcoStory ? " eco-story" : "") + (isPhotoEssay ? " samo-moment-story" : "")}>
       {helmet || ''}
       <article className="content blog-article-inner">
         <nav className="blog-article-navigation" aria-label="Blog navigation">
@@ -39,7 +40,7 @@ export const BlogPostTemplate = ({
             ? <blockquote className="blog-article-description wedding-testimonial">{description.trim()}</blockquote>
             : <p className="blog-article-description">{description}</p>)}
         </header>
-        <PostContent className={"article-media blog-article-body" + (editorialGallery || /^samo moment$/i.test(title || "") ? " story-photo-essay" : "")} content={content} />
+        <PostContent className={"article-media blog-article-body" + (isPhotoEssay ? " story-photo-essay" : "")} content={content} />
         {canonicalTags.length > 0 && (
           <section className="post-tags" aria-label="Article tags">
             <h2>Tags</h2>
