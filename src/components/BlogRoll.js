@@ -11,26 +11,27 @@ export class BlogRoll extends React.Component {
     //console.log("edges:"+JSON.stringify(posts[0].node.frontmatter));
 
     return (
-      <div className="blog columns is-multiline">
+      <div className="blog-story-grid">
         {posts &&
           posts.filter(({ node }) => node.frontmatter.postvisible).slice(0, limit).map(({ node: post }) => (
             <article
-              className="is-parent column is-4"
+              className="blog-story-card"
               key={post.id}
             >
               <Link 
                 to={post.fields.slug}
-                className="image-wrap"
+                className="blog-story-link"
               >
-                <PreviewCompatibleImage
-                  imageInfo={{
-                    image: post.frontmatter.featuredimage,
-                    alt: `featured image thumbnail for post ${
-                      post.frontmatter.title
-                    }`,
-                  }}
-                />
-                <div className="overlay">{post.frontmatter.title}</div>
+                <div className="blog-story-media">
+                  <PreviewCompatibleImage
+                    imageInfo={{
+                      image: post.frontmatter.featuredimage,
+                      alt: '',
+                      sizes: '(max-width: 600px) 90vw, (max-width: 1023px) 45vw, 360px',
+                    }}
+                  />
+                </div>
+                <h3 className="blog-story-title">{post.frontmatter.title}</h3>
               </Link>
             </article>
           ))}
