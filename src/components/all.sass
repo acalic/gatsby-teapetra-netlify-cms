@@ -1830,18 +1830,18 @@ button.button.is-link
   #main-content
     scroll-margin-top: 75px
 
-// Blog story cards: preserve intentional white photographic borders and keep
-// the title outside the image. PortfolioRoll retains its existing styling.
-.blog-story-grid
+// Shared editorial cards for blog and portfolio listings: preserve intentional
+// photographic framing and keep titles outside the images.
+.editorial-card-grid
   display: grid
   grid-template-columns: repeat(3, minmax(0, 1fr))
   gap: 2rem 1.5rem
   margin: 0 0 2rem
 
-.blog-story-card
+.editorial-card
   min-width: 0
 
-.blog-story-link
+.editorial-card-link
   display: block
   height: 100%
   color: $body-color
@@ -1851,11 +1851,11 @@ button.button.is-link
   &:focus-visible
     color: $bronze-dark
 
-  &:hover .blog-story-title,
-  &:focus-visible .blog-story-title
+  &:hover .editorial-card-title,
+  &:focus-visible .editorial-card-title
     color: $bronze-dark
 
-.blog-story-media
+.editorial-card-media
   display: flex
   align-items: center
   justify-content: center
@@ -1875,7 +1875,7 @@ button.button.is-link
     object-position: center center
     border-radius: 0 !important
 
-.blog-story-grid .blog-story-title
+.editorial-card-grid .editorial-card-title
   font-size: .95rem !important
   font-weight: 500 !important
   line-height: 1.5 !important
@@ -1887,11 +1887,11 @@ button.button.is-link
   transition: color .18s ease
 
 @media screen and (max-width: 1023px)
-  .blog-story-grid
+  .editorial-card-grid
     grid-template-columns: repeat(2, minmax(0, 1fr))
 
 @media screen and (max-width: 600px)
-  .blog-story-grid
+  .editorial-card-grid
     grid-template-columns: minmax(0, 1fr)
     gap: 1.5rem
 

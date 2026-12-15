@@ -1,7 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import { Link, graphql, StaticQuery } from 'gatsby'
-import PreviewCompatibleImage from '../components/PreviewCompatibleImage'
+import EditorialCard from '../components/EditorialCard'
 
 export const PortfolioGallery = ({ data, props }) => {
 
@@ -33,25 +33,10 @@ export const PortfolioGallery = ({ data, props }) => {
   }
 
   return (
-    <div className="blog columns is-multiline">
+    <div className="editorial-card-grid">
       {reduced &&
         reduced.map(({ node: post }) => (
-          <article className="is-parent column is-4" key={post.id}>
-            <Link 
-              to={post.fields.slug}
-              className="image-wrap"
-            >
-              <PreviewCompatibleImage
-                imageInfo={{
-                  image: post.frontmatter.featuredimage,
-                  alt: `featured image thumbnail for post ${
-                    post.frontmatter.title
-                  }`,
-                }}
-              />
-              <div className="overlay">{post.frontmatter.title}</div>
-            </Link>
-          </article>
+          <EditorialCard key={post.id} post={post} />
         ))}
     </div>
   )
