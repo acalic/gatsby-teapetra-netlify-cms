@@ -561,7 +561,7 @@ label.radio label
     left: 74px
     margin-left: 3rem
   .navbar-burger
-    margin: 3rem
+    margin: 0 0 0 auto
 
 +mobile
   .blog-list-item header
@@ -772,3 +772,37 @@ button.button.is-link
     &:focus,
     &:focus-within
       color: $primary !important
+
+// Compact, unboxed mobile navigation toggle. Keep a 44px touch target.
+@media screen and (max-width: 1023px)
+  .navbar .navbar-brand button.navbar-burger
+    appearance: none
+    -webkit-appearance: none
+    width: 44px
+    height: 44px
+    min-width: 44px
+    flex: 0 0 44px
+    align-self: center
+    margin: 0 0 0 auto
+    padding: 0
+    border: 0
+    border-radius: 0
+    box-shadow: none
+    background: transparent !important
+    color: $body-color
+
+    span
+      width: 20px
+      height: 1.5px
+      left: calc(50% - 10px)
+      background-color: currentColor
+
+    &:hover,
+    &:active,
+    &.is-active
+      color: $primary
+      background: transparent !important
+
+    &:focus-visible
+      outline: 2px solid $primary !important
+      outline-offset: 2px
